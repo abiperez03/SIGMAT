@@ -1,0 +1,394 @@
+/*Fuentes y colores*/
+@font-face {
+  font-family: 'BricolajeGrotesc';
+  src: url('/fonts/BricolajeGrotesc-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CanvaSansCustom';
+  src: url('/fonts/CanvaSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*Variables goblales*/
+
+:root {
+  --verde: #82b48e;
+  --verde-pastel: #bfe0d1;
+  --celeste: #e5edf9;
+  --azul-oscuro: #033653;
+  --azul-intermedio: #0c3e52;
+  --blanco: #ffffff;
+  --negro: #000000;
+  --rojo: #de3b38;
+  --letras-azul: #3871c1;
+  --gris-letras: #8a8a8a;
+  --celeste-boton-pdf: #1f668f;
+  --celeste-claro-botones: #b0ddea;
+  --linea-gris-claro: #e8e8e8;
+  --color-inputs: #f7f5f5;
+  --shadow-1: 0 6px 14px rgba(3, 54, 83, 0.06);
+}
+
+/*Estilos generales y principales*/
+
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--celeste);
+  color: var(--azul-oscuro);
+}
+
+.bg-celete-100 {
+  background-color: var(--celeste) !important;
+}
+
+/*Caras*/
+
+.card {
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 80vh;
+  /* asegura altura grande */
+  display: flex;
+}
+
+/* La fila ocupa todo el alto de la card */
+.card>.row {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  /* columnas igual de altas */
+  width: 100%;
+}
+
+/* Las mitades ocupan el mismo alto */
+.left-hero,
+.right-forms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Efecto flip (Este efecto hace que la parte del formulario del login, de vuelta para el formulario del registro y viceversa) */
+
+#card {
+  perspective: 1000px;
+  position: relative;
+}
+
+.forms-wrap {
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+}
+
+#card.flipped .forms-wrap {
+  transform: rotateY(180deg);
+}
+
+#loginPanel,
+#registerPanel {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+#registerPanel {
+  transform: rotateY(180deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  display: flex;
+  flex-direction: column;     /* para que el form se acomode en columna */
+  justify-content: center;    /* centra vertical */
+  align-items: center;        /* centra horizontal */
+  padding: 2rem;              /* opcional: espacio interno */
+  box-sizing: border-box;     /* para que padding no rompa el ancho */
+}
+
+#card.flipped #loginPanel {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#card.flipped #registerPanel {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.left-hero {
+  background: linear-gradient(180deg, var(--blanco), rgba(255, 255, 255, 0.96));
+  border-top-left-radius: 28px;
+  border-bottom-left-radius: 28px;
+  min-height: 360px;
+  position: relative;
+}
+
+.left-hero::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  background: var(--celeste);
+  border-radius: 0;
+  pointer-events: none;
+}
+
+#registerPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  max-height: 100vh;
+  overflow-y: hidden;  /*  evita scroll en escritorio */
+}
+
+/* Para tablets y celulares */
+@media (max-width: 992px) {  /* aplica desde tablets hacia abajo */
+  #registerPanel,
+  #loginPanel {
+    justify-content: flex-start; /* empieza desde arriba */
+    overflow-y: auto;            /* activa scroll */
+    padding: 1rem;
+  }
+}
+
+/* Para pantallas con altura de 600px o menos */
+@media (max-height: 600px) {
+  #registerPanel,
+  #loginPanel {
+    justify-content: flex-start; /* empieza desde arriba */
+    overflow-y: auto;            /* activa scroll */
+    padding: 1rem;
+    height: 100vh;               /* asegura que ocupe toda la pantalla disponible */
+  }
+}
+
+
+input{
+  padding: 4rem;
+}
+
+/*LOGO*/
+
+.logo-box img {
+  max-width: 520px;
+  filter: drop-shadow(0 8px 20px rgba(3, 54, 83, 0.06));
+}
+
+/*FORMULARIOS*/
+
+.right-forms {
+  background: var(--celeste);
+  padding: 48px;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* centra verticalmente */
+  padding: 2rem;
+  /* un poco de aire */
+}
+
+.form-panel {
+  transition: transform .45s cubic-bezier(.2, .9, .25, 1), opacity .35s;
+}
+
+.form-panel:not(.active) {
+  transform: translateX(40px) scale(.995);
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.form-panel.active {
+  transform: translateX(0);
+  opacity: 1;
+  height: auto;
+  pointer-events: auto;
+}
+
+.display-6 {
+  color: var(--azul-oscuro);
+  font-weight: 700;
+}
+
+/*INPUTS */
+
+.custom-input {
+  background: linear-gradient(180deg, var(--color-inputs), var(--blanco));
+  border: 1px solid var(--linea-gris-claro);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: box-shadow .18s, transform .12s, border-color .12s;
+  outline: none;
+}
+
+.custom-input:focus {
+  border-color: var(--verde);
+  box-shadow: 0 10px 20px rgba(3, 54, 83, 0.06), 0 6px 0 rgba(130, 180, 142, 0.12);
+  transform: translateY(-2px);
+}
+
+.input-with-icon .form-label {
+  display: block;
+  font-size: .95rem;
+  color: var(--gris-letras);
+  margin-bottom: 6px;
+}
+
+/*BOTONES*/
+
+.btn-primary-custom {
+  background: linear-gradient(180deg, var(--verde));
+  border: none;
+  color: var(--azul-intermedio);
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-weight: 700;
+  box-shadow: 0 10px 18px rgba(3, 54, 83, 0.08);
+  transition: transform .12s ease, box-shadow .12s ease;
+  margin-top: 26px;
+}
+
+.btn-primary-custom:hover {
+  background: linear-gradient(180deg, var(--azul-intermedio));
+  transform: translateY(-3px);
+  color: var(--blanco);
+  box-shadow: 0 18px 30px rgba(3, 54, 83, 0.12);
+}
+
+/*SELECT*/
+
+/* Opciones desplegables */
+.custom-input option {
+  padding: 10px;
+  border-radius: 28px;
+  /* solo algunos navegadores lo aplican */
+  background-color: var(--celeste);
+  color: var(--azul-oscuro);
+  transition: background 0.3s ease;
+}
+
+/* Al pasar el mouse (funciona en Chrome/Edge) */
+.custom-input option:hover {
+  background-color: var(--verde-pastel);
+}
+
+
+/*LINKS PARTE INFERIOR*/
+
+.link-primary {
+  color: var(--letras-azul);
+  text-decoration: underline;
+}
+
+.link-secondary {
+  color: var(--gris-letras);
+  text-decoration: none;
+}
+
+@media (max-width: 991.98px) {
+  .right-forms {
+    padding: 32px;
+  }
+
+  .left-hero {
+    padding: 28px;
+    min-height: 260px;
+  }
+
+  .logo-box img {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .card {
+    border-radius: 18px;
+  }
+
+  .left-hero,
+  .right-forms {
+    border-radius: 0;
+  }
+
+  .left-hero::after {
+    display: none;
+  }
+
+  .left-hero {
+    order: 1;
+  }
+
+  .right-forms {
+    order: 2;
+  }
+}
+
+.custom-input:focus-visible {
+  outline: 3px solid rgba(130, 180, 142, 0.14);
+  outline-offset: 2px;
+}
+
+.text-secondary {
+  color: var(--gris-letras);
+}
+
+.form-panel h2.display-6::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 8px;
+  border-radius: 8px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--verde), rgba(56, 113, 193, 0.18));
+}
+
+.logo-box img {
+  transition: transform .9s cubic-bezier(.2, .9, .25, 1);
+}
+
+.logo-box img:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.form-control {
+  border-radius: 12px;
+}
+
+.bi {
+  font-size: 1.02rem;
+  vertical-align: -0.08em;
+  color: var(--azul-oscuro);
+}
+
+.links-login {
+  display: flex;               /* Coloca los enlaces en una misma línea */
+  justify-content: space-between; /* Uno a la izquierda y otro a la derecha */
+  align-items: center;
+  margin-top: 50px;            /* Espacio hacia abajo */
+}
+
+.links-login a {
+  text-decoration: none;       /* Quita la línea del enlace */
+  color: var(--azul-intermedio);              /* Color azul tipo Bootstrap */
+  font-size: 0.9rem;
+}
+
+.links-login a:hover {
+  text-decoration: underline;  /* Subrayado solo al pasar el mouse */
+}

@@ -1,0 +1,1455 @@
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/Bricolage.ttf') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CanvaSans';
+  src: url('/fonts/CanvaSans-Medium.otf') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --verde: #82b48e;
+  --celeste: #e5edf9;
+  --azul-oscuro: #033653;
+  --blanco: #ffffff;
+  --negro: #000000;
+  --rojo: #de3b38;
+  --letras-azul: #3871c1;
+  --gris-letras: #8a8a8a;
+  --pdf-btn: #1f668f;
+  --btn-celeste-claro: #b0ddea;
+  --linea-claro: #e8e8e8;
+  --inputs-color: #f7f5f5;
+}
+
+/* Tipografía — usa las tuyas si las subes */
+body {
+  font-family: "Bricolage", "CanvaSans", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--celeste) 0%, #ffffff 2%) fixed;
+  color: var(--negro);
+  min-height: 100vh;
+  overflow: auto;
+}
+
+/* APP WRAPPER */
+#app-wrapper {
+  height: 100vh;
+  overflow: hidden;
+}
+
+main.app-content {
+  overflow-y: auto;
+  /* scroll solo en contenido */
+}
+
+/* SIDEBAR base (colapsado por defecto) */
+.sidebar {
+  width: 70px;
+  /* ancho colapsado */
+  transition: width 250ms cubic-bezier(.2, .9, .3, 1), box-shadow 200ms;
+  min-height: 100vh;
+  border-right: 1px solid var(--linea-claro);
+  position: relative;
+  z-index: 50;
+  background: var(--celeste);
+  box-shadow: inset -1px 0 0 rgba(3, 54, 83, 0.02);
+  overflow: hidden;
+}
+
+/* expandir al hover - en desktop */
+#sidebar:hover {
+  width: 260px;
+  box-shadow: 0 4px 24px rgba(3, 54, 83, 0.08);
+}
+
+/* Para hacer que el hover no afecte cuando el usuario haya activado el mobile toggle */
+.sidebar.expanded {
+  width: 260px !important;
+}
+
+/* logo area: imagen ocupa ancho del menu */
+.logo-area {
+  padding: 0 12px;
+}
+
+.sidebar-logo {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* nav links */
+#menu .nav-link {
+  color: var(--azul-oscuro);
+  padding: 14px 12px;
+  transition: background 180ms, color 180ms, transform 180ms;
+  border-radius: 12px;
+  margin: 4px 8px;
+  display: flex;
+  align-items: center;
+}
+
+/* icono en el menu */
+.menu-icon {
+  font-size: 1.35rem;
+  width: 28px;
+  text-align: center;
+  color: var(--azul-oscuro);
+}
+
+/* texto del menu - oculto en colapsado */
+.menu-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms, transform 200ms;
+  font-weight: 600;
+  color: var(--azul-oscuro);
+}
+
+/* Al expandir mostrar texto */
+#sidebar:hover .menu-text,
+.sidebar.expanded .menu-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Activo: fondo azul oscuro, letras y iconos blancos */
+#menu .nav-link.active {
+  background: var(--azul-oscuro);
+  color: var(--blanco) !important;
+}
+
+#menu .nav-link.active .menu-icon,
+#menu .nav-link.active .menu-text {
+  color: #ffffff !important;
+}
+
+/* Hover en links */
+#menu .nav-link:not(.active):hover {
+  background: rgba(3, 54, 83, 0.08);
+  transform: translateX(4px);
+}
+
+/* divider */
+.sidebar-divider {
+  height: 1px;
+  background: var(--linea-claro);
+  margin: 12px 0;
+}
+
+/* bottom area styles */
+.sidebar-bottom .nav-link {
+  padding: 8px 12px;
+  color: var(--gris-letras);
+}
+
+/* HEADER */
+/* Hacer header y sidebar fijos y que el contenido principal haga scroll */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1050;
+}
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 70px;
+  /* considerando sidebar colapsado */
+  right: 0;
+  z-index: 1040;
+  background: var(--verde);
+}
+
+/* Cuando el sidebar está expandido (hover o .expanded) ajustamos left */
+#sidebar.expanded~.flex-grow-1 .app-header,
+#sidebar:hover~.flex-grow-1 .app-header {
+  left: 260px;
+}
+
+/* Espacio para el contenido principal: debajo del header y a la derecha del sidebar */
+main.app-content {
+  margin-top: 96px;
+  /* alto del header en desktop (ajustable) */
+  margin-left: 70px;
+  /* ancho sidebar colapsado */
+  padding: 24px;
+  height: calc(100vh - 96px);
+  overflow: auto;
+}
+
+/* Si el sidebar está expandido subimos el main */
+#sidebar.expanded~.flex-grow-1 main.app-content,
+#sidebar:hover~.flex-grow-1 main.app-content {
+  margin-left: 260px;
+}
+
+/* Ajustes para móviles: el header ocupa todo el ancho */
+@media (max-width: 767.98px) {
+  .app-header {
+    left: 0;
+    right: 0;
+  }
+
+  main.app-content {
+    margin-left: 0;
+    margin-top: 72px;
+  }
+
+  #sidebar {
+    left: -100%;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+  }
+}
+
+@media (min-width: 1400px) {
+  #sidebar:hover {
+    width: 280px;
+  }
+}
+
+
+.welcome-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-left: 6px;
+}
+
+.welcome-title {
+  font-size: clamp(16px, 2.5vw, 40px);
+}
+
+
+/* search */
+.search-box .form-control {
+  min-width: 280px;
+  max-width: 460px;
+  border: none;
+  background: var(--inputs-color);
+  border-radius: 30px 0 0 30px;
+  padding: 10px 14px;
+  box-shadow: none;
+}
+
+.search-box .search-btn {
+  background: var(--azul-oscuro);
+  color: #fff;
+  border: none;
+  /* Botón buscar redondo como el avatar */
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  /* quitamos padding para que quede cuadrado */
+  border-radius: 50%;
+  /* círculo perfecto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  /* tamaño del icono */
+}
+
+
+.search-box .input-group {
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(3, 54, 83, 0.06);
+}
+
+.custom-btn-search {
+  background-color: #033653;
+  /* azul personalizado */
+  color: #fff;
+  border: none;
+  font-weight: 500;
+}
+
+.custom-btn-search:hover {
+  background-color: var(--verde);
+  /* tono más claro al pasar el mouse */
+  color: white;
+}
+
+
+/* PROFILE */
+.profile img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  /* aseguras círculo */
+}
+
+.profile-text {
+  margin-left: 4px;
+  white-space: nowrap;
+  /* evita que salte de línea */
+}
+
+/*TERMINA CODIGO PARA MENU--------------------------------------------*/
+
+/* CONTENEDOR PRINCIPAL */
+.dashboard-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* CARD principal con borde redondeado y sombra suave */
+.panel-card {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--linea-claro);
+  background: linear-gradient(180deg, #fff, #fff);
+  padding: 18px;
+  box-shadow: 0 8px 30px rgba(3, 54, 83, 0.06);
+}
+
+/* TITULOS */
+.panel-title {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--azul-oscuro);
+  letter-spacing: .2px;
+}
+
+/* LADO IZQUIERDO - RESUMEN */
+.left-card {
+  border-radius: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--linea-claro);
+  height: 100%;
+}
+
+.total-box {
+  background: linear-gradient(180deg, var(--azul-oscuro), #0c3e52);
+  color: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.total-box .numero {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.total-box .sub {
+  font-size: 12px;
+  opacity: .9;
+}
+
+.stats-grid {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.small-stat {
+  background: var(--celeste);
+  border-radius: 12px;
+  flex: 1;
+  padding: 14px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px solid var(--linea-claro);
+}
+
+.small-stat .num {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--azul-oscuro);
+}
+
+.small-stat .lbl {
+  font-size: 12px;
+  color: var(--gris-letras);
+}
+
+/* donut placeholder */
+.donut-wrap {
+  margin-top: 50px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.donut {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: conic-gradient(var(--verde) 0 25%, #bfe0d1 0 40%, #b0ddea 0 60%, #d6f1ea 0 100%);
+  display: block;
+  position: relative;
+  box-shadow: inset 0 -6px 12px rgba(3, 54, 83, 0.02);
+}
+
+.donut::after {
+  content: "";
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* LADO DERECHO - LISTA DE SOLICITUDES */
+.right-card {
+  border-radius: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--linea-claro);
+  height: 100%;
+}
+
+.actions-top {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn-custom {
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(3, 54, 83, 0.06);
+}
+
+.btn-imprimir {
+  background: var(--azul-oscuro);
+  color: #fff;
+}
+
+.btn-compartir {
+  background: var(--btn-celeste-claro);
+  color: var(--azul-oscuro);
+}
+
+/* Encabezado de tabla estilo "pastilla" */
+.list-header {
+  background: var(--verde);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 12px;
+
+}
+
+.list-table {
+  margin-top: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--linea-claro);
+  background: linear-gradient(180deg, #fff, #fff);
+  text-align: center;
+}
+
+/* Contenedor de filas con altura fija y scroll */
+.list-body {
+  max-height: 320px;
+  /* aquí actúa "mostrar más" para ampliar */
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--linea-claro);
+  gap: 12px;
+}
+
+.row-item .left {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.folio {
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.fecha {
+  font-size: 12px;
+  color: var(--gris-letras);
+}
+
+.estatus {
+  font-weight: 600;
+  color: var(--letras-azul);
+}
+
+.estatus.en-proceso {
+  color: var(--letras-azul);
+}
+
+.estatus.pendiente {
+  color: var(--letras-azul);
+}
+
+.estatus.completado {
+  color: #2ea44f;
+}
+
+.mostrar-mas {
+  text-align: center;
+  padding: 12px;
+  cursor: pointer;
+  color: var(--letras-azul);
+  font-weight: 600;
+  background: linear-gradient(90deg, rgba(229, 237, 249, 0.4), transparent);
+}
+
+/* Pequeños efectos "poco vistos" */
+.panel-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 28px;
+  background: linear-gradient(90deg, rgba(130, 180, 142, 0.06), rgba(31, 102, 143, 0.03));
+  left: 20px;
+  top: 14px;
+  border-radius: 8px;
+  transform: rotate(-2deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Responsive: en pantallas pequeñas apilar (mobile) */
+@media (max-width: 991.98px) {
+  .donut {
+    width: 72px;
+    height: 72px;
+  }
+
+  .total-box .numero {
+    font-size: 40px;
+  }
+
+  .list-body {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body {
+    padding: 12px;
+  }
+
+  .dashboard-wrap {
+    padding: 0;
+  }
+
+  .panel-card {
+    padding: 12px;
+  }
+
+  .stats-grid {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .left-card,
+  .right-card {
+    padding: 12px;
+  }
+
+  .list-body {
+    max-height: 220px;
+  }
+}
+
+/* Scrollbar estetico (Webkit) */
+.list-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.list-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(3, 54, 83, 0.12), rgba(3, 54, 83, 0.06));
+  border-radius: 10px;
+}
+
+#ordenarBtn {
+  cursor: pointer;
+  position: relative;
+  padding-right: 15px;
+  /* espacio para el triángulo */
+}
+
+/* 🔽 Triángulo hacia abajo (orden descendente) */
+#ordenarBtn::after {
+  content: "▼";
+  font-size: 10px;
+  color: var(--gris-letras);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Ajustes para móviles muy pequeños (menores a 480px) */
+@media (max-width: 479.98px) {
+
+  /* Header más bajito */
+  .app-header {
+    height: 64px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .welcome-title {
+    font-size: 18px;
+    margin-left: 4px;
+  }
+
+  /* Sidebar: ocupa toda la pantalla al abrir */
+  .sidebar {
+    width: 220px;
+  }
+
+  /* Contenido principal */
+  main.app-content {
+    margin-top: 64px;
+    padding: 12px;
+  }
+
+  /* Buscador más compacto aún */
+  .search-box .form-control {
+    min-width: 100px;
+    max-width: 140px;
+    font-size: 0.8rem;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  /* Ajustar tarjetas */
+  .panel-card {
+    padding: 10px;
+  }
+
+  .total-box .numero {
+    font-size: 28px;
+  }
+
+  .small-stat .num {
+    font-size: 16px;
+  }
+
+  /* Listado más apretado */
+  .row-item {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .list-body {
+    max-height: 180px;
+  }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 479.98px) {
+
+  /* Sidebar más angosto */
+  .sidebar {
+    width: 200px;
+  }
+
+  /* Header más compacto */
+  .app-header {
+    height: 60px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .welcome-title {
+    font-size: 16px;
+    margin-left: 2px;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Tarjetas con menos margen y padding */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 10px;
+    margin: 6px 0;
+  }
+
+  .total-box .numero {
+    font-size: 24px;
+  }
+
+  .small-stat .num {
+    font-size: 14px;
+  }
+
+  /* Buscador reducido */
+  .search-box .form-control {
+    min-width: 80px;
+    max-width: 120px;
+    font-size: 0.75rem;
+  }
+
+  .search-box .search-btn {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+
+  /* Filas de lista más apretadas */
+  .row-item {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .list-body {
+    max-height: 160px;
+  }
+}
+
+/* ===== Ajustes generales para móviles ===== */
+@media (max-width: 768px) {
+
+  /* Asegura que los contenedores no se desborden */
+  .dashboard-wrap {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  /* Acomoda las tarjetas una debajo de otra */
+  .panel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Las tarjetas izquierda y derecha ocupan todo el ancho */
+  .left-card, .right-card {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Textos más pequeños y flexibles */
+  .panel-title {
+    font-size: 16px;
+  }
+
+  .total-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .total-box .numero {
+    font-size: 32px;
+  }
+
+  .small-stat {
+    padding: 10px;
+  }
+
+  .small-stat .num {
+    font-size: 18px;
+  }
+
+  .small-stat .lbl {
+    font-size: 11px;
+  }
+
+  .donut-wrap {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .donut {
+    width: 68px;
+    height: 68px;
+  }
+
+  .donut::after {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Asegura que las tablas se puedan desplazar lateralmente */
+  .list-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .list-body {
+    max-height: 200px;
+  }
+
+  /* Ajusta filas */
+  .row-item {
+    flex-wrap: wrap;
+    text-align: left;
+  }
+
+  .folio {
+    font-size: 14px;
+  }
+
+  .fecha, .estatus {
+    font-size: 12px;
+  }
+
+  /* Botones adaptables */
+  .btn-custom {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .actions-top {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ===== Ajustes para celulares medianos (480px - 600px) ===== */
+@media (max-width: 600px) {
+  .panel-card {
+    padding: 10px;
+  }
+
+  .panel-title {
+    font-size: 15px;
+  }
+
+  .total-box .numero {
+    font-size: 28px;
+  }
+
+  .donut {
+    width: 60px;
+    height: 60px;
+  }
+
+  .donut::after {
+    width: 30px;
+    height: 30px;
+  }
+
+  .small-stat .num {
+    font-size: 16px;
+  }
+
+  .small-stat .lbl {
+    font-size: 10px;
+  }
+
+  .list-body {
+    max-height: 180px;
+  }
+
+  .row-item {
+    font-size: 0.8rem;
+  }
+
+  .list-header {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+}
+
+/* ===== Ajustes para celulares muy pequeños (hasta 360px o iPhone SE) ===== */
+@media (max-width: 380px) {
+
+  body {
+    padding: 6px;
+  }
+
+  .dashboard-wrap {
+    padding: 0;
+  }
+
+  .panel-card {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .total-box {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .total-box .numero {
+    font-size: 24px;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .small-stat {
+    width: 100%;
+  }
+
+  .donut {
+    width: 50px;
+    height: 50px;
+  }
+
+  .donut::after {
+    width: 26px;
+    height: 26px;
+  }
+
+  .btn-custom {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+
+  .list-table {
+    overflow-x: auto;
+  }
+
+  .list-body {
+    max-height: 150px;
+  }
+
+  .row-item {
+    padding: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .folio {
+    font-size: 13px;
+  }
+
+  .fecha, .estatus {
+    font-size: 11px;
+  }
+}
+
+/* ===== Asegurar que las imágenes, gráficos y tablas nunca se salgan ===== */
+img, canvas, table {
+  max-width: 100%;
+  height: auto;
+}
+
+.donut-wrap, .stats-grid, .list-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/*EMPIEZA CODIGO PARA MENU--------------------------------------------*/
+
+/* Responsividad */
+/* En pantallas pequeñas esconder sidebar (usar el boton hamburger) */
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    width: 260px;
+    transition: left 220ms ease;
+  }
+
+  .sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste) !important;
+  }
+
+
+  .sidebar.mobile-open .menu-text {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+
+}
+
+#app-wrapper {
+  padding-left: 0;
+}
+
+.app-header {
+  height: 72px;
+  padding: 0.5rem 0.75rem;
+}
+
+.welcome-title {
+  font-size: 22px;
+}
+
+.search-box .form-control {
+  min-width: 140px;
+  /* ancho compacto */
+  max-width: 180px;
+  display: block;
+  /* 👈 mostrar el input */
+
+}
+
+.search-box .search-btn {
+  border-radius: 0 30px 30px 0;
+  /* vuelve a ser parte del input */
+}
+
+.profile-text {
+  display: none !important;
+}
+
+
+/* Efectos sutiles poco vistos: pequeño shimmer en el header */
+.app-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.0));
+  pointer-events: none;
+}
+
+/* pequeños refinamientos */
+.menu-item .bi {
+  transition: transform 180ms;
+}
+
+.menu-item:hover .bi {
+  transform: translateY(-2px);
+}
+
+/* util */
+.btn-ghost {
+  background: transparent;
+  border: none;
+  color: #fff;
+}
+
+/* placeholder colors for pdf button etc (si más adelante los pides) */
+.btn-pdf {
+  background: var(--pdf-btn);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+/* 👇 Corregir buscador en móviles */
+@media (max-width: 767.98px) {
+  .search-box .form-control {
+    display: none;
+    /* Oculta el input */
+  }
+
+  .search-box .search-btn {
+    border-radius: 30px;
+    /* el botón queda redondo */
+  }
+}
+
+/* Ajustes para tablet (768px a 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+  /* Sidebar: que se expanda igual que en desktop al pasar el cursor */
+  #sidebar {
+    width: 70px;
+  }
+
+  #sidebar:hover {
+    width: 240px;
+    /* un poco menos que desktop para no tapar tanto */
+  }
+
+  /* Header más compacto */
+  .app-header {
+    height: 80px;
+    padding: 0 1rem;
+    left: 50px;
+    right: 0 !important;
+    z-index: 1000;     
+  }
+
+  .welcome-title {
+    font-size: 26px;
+  }
+
+  /* Buscador más corto */
+  .search-box .form-control {
+    min-width: 130px;
+    max-width: 100px;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 12px;
+  }
+
+  /* Texto de perfil reducido o escondido si molesta */
+  .profile-text {
+    font-size: 0.8rem;
+  }
+}
+
+/* 📱 Móviles medianos: de 480px a 767px */
+@media (min-width: 480px) and (max-width: 767.98px) {
+
+  /* Sidebar oculta por defecto */
+  #sidebar {
+    left: -100%;
+    width: 240px;
+    transition: left 220ms ease;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste);
+  }
+
+  /* Header ocupa todo el ancho */
+  .app-header {
+    left: 0 !important;
+    right: 0 !important;
+    height: 72px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    margin-top: 72px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  /* Ajuste de buscador */
+  .search-box .form-control {
+    min-width: 120px;
+    max-width: 160px;
+    font-size: 0.9rem;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Tarjetas más compactas */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 12px;
+    margin: 8px 0;
+  }
+
+  .total-box .numero {
+    font-size: 30px;
+  }
+
+  .small-stat .num {
+    font-size: 16px;
+  }
+
+  /* Filas de lista más compactas */
+  .row-item {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .list-body {
+    max-height: 220px;
+  }
+}
+
+/* 📱 Móviles pequeños (hasta 479px) */
+@media (max-width: 479.98px) {
+
+  /* Sidebar oculta por defecto */
+  #sidebar {
+    left: -100%;
+    width: 200px;
+    transition: left 220ms ease;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste);
+  }
+
+  /* Header compacto */
+  .app-header {
+    height: 56px;
+    padding: 0.25rem 0.5rem;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  .welcome-title {
+    font-size: 16px;
+    margin-left: 2px;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    margin-top: 56px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Buscador reducido */
+  .search-box .form-control {
+    display: none;
+    /* solo el botón */
+  }
+
+  .search-box .search-btn {
+    border-radius: 30px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+
+  /* Tarjetas más chicas */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 8px;
+    margin: 6px 0;
+  }
+
+  .total-box .numero {
+    font-size: 22px;
+  }
+
+  .small-stat .num {
+    font-size: 14px;
+  }
+
+  /* Filas de lista */
+  .row-item {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .list-body {
+    max-height: 160px;
+  }
+}
+
+
+/* 📱 Móviles medianos (480px a 767px) */
+@media (min-width: 480px) and (max-width: 767.98px) {
+
+  /* Sidebar oculta por defecto */
+  #sidebar {
+    left: -100%;
+    width: 240px;
+    transition: left 220ms ease;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste);
+  }
+
+  /* Header ocupa todo el ancho */
+  .app-header {
+    left: 0 !important;
+    right: 0 !important;
+    height: 64px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .welcome-title {
+    font-size: 18px;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    margin-top: 64px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  /* Buscador */
+  .search-box .form-control {
+    min-width: 120px;
+    max-width: 160px;
+    font-size: 0.9rem;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Tarjetas */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 12px;
+    margin: 8px 0;
+  }
+
+  .total-box .numero {
+    font-size: 28px;
+  }
+
+  .small-stat .num {
+    font-size: 16px;
+  }
+
+  /* Listado */
+  .row-item {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .list-body {
+    max-height: 200px;
+  }
+}
+
+
+/* Monitores grandes */
+@media (min-width: 1400px) {
+  main.app-content .container {
+    max-width: 1320px;
+    /* Bootstrap xl container */
+    margin: 0 auto;
+    /* centra contenido */
+  }
+
+  .welcome-title {
+    font-size: 40px;
+    /* más grande en monitores */
+  }
+
+  .search-box .form-control {
+    min-width: 360px;
+    max-width: 520px;
+  }
+}
+
+@media (min-width: 1600px) {
+  main.app-content .container {
+    max-width: 1500px;
+  }
+}
+
+@media (min-width: 1920px) {
+  main.app-content .container {
+    max-width: 1680px;
+  }
+}
+
+/* Teléfonos muy pequeños */
+@media (max-width: 359.98px) {
+  .welcome-title {
+    font-size: 14px;
+  }
+
+  .search-box .search-btn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+
+  main.app-content {
+    padding: 6px;
+  }
+
+  .menu-icon {
+    font-size: 1.1rem;
+  }
+}
+
+/* Sidebar con scroll siempre que el contenido no quepa */
+#sidebar {
+  overflow-y: scroll;
+  /* fuerza scroll */
+  max-height: 100vh;
+  -webkit-overflow-scrolling: touch;
+  /* scroll suave en iOS */
+}
+
+/* Scrollbar personalizado (cuando iOS lo muestre) */
+#sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+  background: var(--linea-claro);
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* Estado normal: header alineado con sidebar cerrado */
+  .app-header {
+    left: 70px; /* igual al ancho colapsado */
+    transition: left 0.3s ease;
+  }
+
+  /* Cuando el menú esté expandido o en hover, solo mover el header */
+  #sidebar.expanded ~ .flex-grow-1 .app-header,
+  #sidebar:hover ~ .flex-grow-1 .app-header {
+    left: 240px; /* mismo ancho que sidebar expandido */
+  }
+}
+
+/*TERMINA CODIGO PARA MENU--------------------------------------------*/
+
+
+

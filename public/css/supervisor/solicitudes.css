@@ -1,0 +1,842 @@
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/Bricolage.ttf') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CanvaSans';
+  src: url('/fonts/CanvaSans-Medium.otf') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --verde: #82b48e;
+  --celeste: #e5edf9;
+  --azul-oscuro: #033653;
+  --blanco: #ffffff;
+  --negro: #000000;
+  --rojo: #de3b38;
+  --letras-azul: #3871c1;
+  --gris-letras: #8a8a8a;
+  --pdf-btn: #1f668f;
+  --btn-celeste-claro: #b0ddea;
+  --linea-claro: #e8e8e8;
+  --inputs-color: #f7f5f5;
+}
+
+/* Tipografía — usa las tuyas si las subes */
+body {
+  font-family: "Bricolage", "CanvaSans", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--celeste) 0%, #ffffff 2%) fixed;
+  color: var(--negro);
+  min-height: 100vh;
+  overflow: auto;
+}
+
+/* APP WRAPPER */
+#app-wrapper {
+  height: 100vh;
+  overflow: hidden;
+}
+
+main.app-content {
+  overflow-y: auto;
+  /* scroll solo en contenido */
+}
+
+/* SIDEBAR base (colapsado por defecto) */
+.sidebar {
+  width: 70px;
+  /* ancho colapsado */
+  transition: width 250ms cubic-bezier(.2, .9, .3, 1), box-shadow 200ms;
+  min-height: 100vh;
+  border-right: 1px solid var(--linea-claro);
+  position: relative;
+  z-index: 50;
+  background: var(--celeste);
+  box-shadow: inset -1px 0 0 rgba(3, 54, 83, 0.02);
+  overflow: hidden;
+}
+
+/* expandir al hover - en desktop */
+#sidebar:hover {
+  width: 260px;
+  box-shadow: 0 4px 24px rgba(3, 54, 83, 0.08);
+}
+
+/* Para hacer que el hover no afecte cuando el usuario haya activado el mobile toggle */
+.sidebar.expanded {
+  width: 260px !important;
+}
+
+/* logo area: imagen ocupa ancho del menu */
+.logo-area {
+  padding: 0 12px;
+}
+
+.sidebar-logo {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* nav links */
+#menu .nav-link {
+  color: var(--azul-oscuro);
+  padding: 14px 12px;
+  transition: background 180ms, color 180ms, transform 180ms;
+  border-radius: 12px;
+  margin: 4px 8px;
+  display: flex;
+  align-items: center;
+}
+
+/* icono en el menu */
+.menu-icon {
+  font-size: 1.35rem;
+  width: 28px;
+  text-align: center;
+  color: var(--azul-oscuro);
+}
+
+/* texto del menu - oculto en colapsado */
+.menu-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms, transform 200ms;
+  font-weight: 600;
+  color: var(--azul-oscuro);
+}
+
+/* Al expandir mostrar texto */
+#sidebar:hover .menu-text,
+.sidebar.expanded .menu-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Activo: fondo azul oscuro, letras y iconos blancos */
+#menu .nav-link.active {
+  background: var(--azul-oscuro);
+  color: var(--blanco) !important;
+}
+
+#menu .nav-link.active .menu-icon,
+#menu .nav-link.active .menu-text {
+  color: #ffffff !important;
+}
+
+/* Hover en links */
+#menu .nav-link:not(.active):hover {
+  background: rgba(3, 54, 83, 0.08);
+  transform: translateX(4px);
+}
+
+/* divider */
+.sidebar-divider {
+  height: 1px;
+  background: var(--linea-claro);
+  margin: 12px 0;
+}
+
+/* bottom area styles */
+.sidebar-bottom .nav-link {
+  padding: 8px 12px;
+  color: var(--gris-letras);
+}
+
+/* HEADER */
+/* Hacer header y sidebar fijos y que el contenido principal haga scroll */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1050;
+}
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 70px;
+  /* considerando sidebar colapsado */
+  right: 0;
+  z-index: 1040;
+  background: var(--verde);
+}
+
+/* Cuando el sidebar está expandido (hover o .expanded) ajustamos left */
+#sidebar.expanded~.flex-grow-1 .app-header,
+#sidebar:hover~.flex-grow-1 .app-header {
+  left: 260px;
+}
+
+/* Espacio para el contenido principal: debajo del header y a la derecha del sidebar */
+main.app-content {
+  margin-top: 96px;
+  /* alto del header en desktop (ajustable) */
+  margin-left: 70px;
+  /* ancho sidebar colapsado */
+  padding: 24px;
+  height: calc(100vh - 96px);
+  overflow: auto;
+}
+
+/* Si el sidebar está expandido subimos el main */
+#sidebar.expanded~.flex-grow-1 main.app-content,
+#sidebar:hover~.flex-grow-1 main.app-content {
+  margin-left: 260px;
+}
+
+/* Ajustes para móviles: el header ocupa todo el ancho */
+@media (max-width: 767.98px) {
+  .app-header {
+    left: 0;
+    right: 0;
+  }
+
+  main.app-content {
+    margin-left: 0;
+    margin-top: 72px;
+  }
+
+  #sidebar {
+    left: -100%;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+  }
+}
+
+@media (min-width: 1400px) {
+  #sidebar:hover {
+    width: 280px;
+  }
+}
+
+.welcome-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-left: 6px;
+}
+
+.welcome-title {
+  font-size: clamp(16px, 2.5vw, 40px);
+}
+
+/* search */
+.search-box .form-control {
+  min-width: 280px;
+  max-width: 460px;
+  border: none;
+  background: var(--inputs-color);
+  border-radius: 30px 0 0 30px;
+  padding: 10px 14px;
+  box-shadow: none;
+}
+
+.search-box .search-btn {
+  background: var(--azul-oscuro);
+  color: #fff;
+  border: none;
+  /* Botón buscar redondo como el avatar */
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  /* quitamos padding para que quede cuadrado */
+  border-radius: 50%;
+  /* círculo perfecto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  /* tamaño del icono */
+}
+
+.search-box .input-group {
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(3, 54, 83, 0.06);
+}
+
+.custom-btn-search {
+  background-color: #033653;
+  /* azul personalizado */
+  color: #fff;
+  border: none;
+  font-weight: 500;
+}
+
+.custom-btn-search:hover {
+  background-color: var(--verde);
+  /* tono más claro al pasar el mouse */
+  color: white;
+}
+
+/* PROFILE */
+.profile img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  /* aseguras círculo */
+}
+
+.profile-text {
+  margin-left: 4px;
+  white-space: nowrap;
+  /* evita que salte de línea */
+}
+
+/*TERMINA CODIGO PARA MENU--------------------------------------------*/
+
+/* CONTENT AREA */
+
+/* Título principal */
+h2.titulo {
+    text-align: center;
+    font-family: 'Bricolaje Grotesco', sans-serif;
+    font-weight: bold;
+    color: #3871c1;
+    /* LETRAS AZUL */
+    margin-top: 30px;
+    margin-bottom: 20px;
+    /* menos espacio debajo del h2 */
+}
+
+.boton-solicitud {
+    background-color: #e5edf9;
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+    width: 650px;      /* ancho fijo más pequeño */
+    min-height: 100px;  /* alto más pequeño */
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+}
+
+.boton-solicitud img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-right: 16px;
+}
+
+.icono-boton {
+    font-size: 1.5rem;
+    color: #3871c1;
+}
+
+.boton-solicitud span {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #033653;
+}
+
+.boton-solicitud span:hover {
+    color: var(--blanco);
+}
+
+.boton-solicitud:hover {
+  background-color: var(--verde);
+  box-shadow: 0 0 20px #6fc5ff50;
+  transform: scale(1.1);
+}
+
+.boton-link {
+    text-decoration: none; /* quita subrayado */
+    display: block;        /* que ocupe todo el ancho del botón */
+    cursor: pointer;       /* cursor tipo mano al pasar sobre el botón */
+}
+
+
+/* Responsive: más pequeño en pantallas chicas */
+@media (max-width: 768px) {
+    .boton-solicitud {
+        width: 250px;
+        min-height: 45px;
+    }
+    .icono-boton {
+        font-size: 1.3rem;
+    }
+    .boton-solicitud span {
+        font-size: 0.95rem;
+    }
+}
+
+
+/*EMPIEZA CODIGO PARA MENU--------------------------------------------*/
+
+/* Responsividad */
+/* En pantallas pequeñas esconder sidebar (usar el boton hamburger) */
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    width: 260px;
+    transition: left 220ms ease;
+  }
+
+  .sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste) !important;
+  }
+
+
+  .sidebar.mobile-open .menu-text {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+
+}
+
+#app-wrapper {
+  padding-left: 0;
+}
+
+.app-header {
+  height: 72px;
+  padding: 0.5rem 0.75rem;
+}
+
+.welcome-title {
+  font-size: 22px;
+}
+
+.search-box .form-control {
+  min-width: 140px;
+  /* ancho compacto */
+  max-width: 180px;
+  display: block;
+  /* 👈 mostrar el input */
+
+}
+
+.search-box .search-btn {
+  border-radius: 0 30px 30px 0;
+  /* vuelve a ser parte del input */
+}
+
+.profile-text {
+  display: none !important;
+}
+
+
+/* Efectos sutiles poco vistos: pequeño shimmer en el header */
+.app-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.0));
+  pointer-events: none;
+}
+
+/* pequeños refinamientos */
+.menu-item .bi {
+  transition: transform 180ms;
+}
+
+.menu-item:hover .bi {
+  transform: translateY(-2px);
+}
+
+/* util */
+.btn-ghost {
+  background: transparent;
+  border: none;
+  color: #fff;
+}
+
+/* placeholder colors for pdf button etc (si más adelante los pides) */
+.btn-pdf {
+  background: var(--pdf-btn);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+/* 👇 Corregir buscador en móviles */
+@media (max-width: 767.98px) {
+  .search-box .form-control {
+    display: none;
+    /* Oculta el input */
+  }
+
+  .search-box .search-btn {
+    border-radius: 30px;
+    /* el botón queda redondo */
+  }
+}
+
+/* Ajustes para tablet (768px a 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+  /* Sidebar: que se expanda igual que en desktop al pasar el cursor */
+  #sidebar {
+    width: 70px;
+  }
+
+  #sidebar:hover {
+    width: 240px;
+    /* un poco menos que desktop para no tapar tanto */
+  }
+
+  /* Header más compacto */
+  .app-header {
+    height: 80px;
+    padding: 0 1rem;
+    left: 50px;
+    right: 0 !important;
+    z-index: 1000;     
+  }
+
+  .welcome-title {
+    font-size: 26px;
+  }
+
+  /* Buscador más corto */
+  .search-box .form-control {
+    min-width: 130px;
+    max-width: 100px;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 12px;
+  }
+
+  /* Texto de perfil reducido o escondido si molesta */
+  .profile-text {
+    font-size: 0.8rem;
+  }
+}
+
+/* 📱 Móviles medianos: de 480px a 767px */
+@media (min-width: 480px) and (max-width: 767.98px) {
+
+  /* Sidebar oculta por defecto */
+  #sidebar {
+    left: -100%;
+    width: 240px;
+    transition: left 220ms ease;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste);
+  }
+
+  /* Header ocupa todo el ancho */
+  .app-header {
+    left: 0 !important;
+    right: 0 !important;
+    height: 72px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    margin-top: 72px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  /* Ajuste de buscador */
+  .search-box .form-control {
+    min-width: 120px;
+    max-width: 160px;
+    font-size: 0.9rem;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Tarjetas más compactas */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 12px;
+    margin: 8px 0;
+  }
+
+  .total-box .numero {
+    font-size: 30px;
+  }
+
+  .small-stat .num {
+    font-size: 16px;
+  }
+
+  /* Filas de lista más compactas */
+  .row-item {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .list-body {
+    max-height: 220px;
+  }
+}
+
+/* 📱 Móviles pequeños (hasta 479px) */
+@media (max-width: 479.98px) {
+
+  /* Sidebar oculta por defecto */
+  #sidebar {
+    left: -100%;
+    width: 200px;
+    transition: left 220ms ease;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste);
+  }
+
+  /* Header compacto */
+  .app-header {
+    height: 56px;
+    padding: 0.25rem 0.5rem;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  .welcome-title {
+    font-size: 16px;
+    margin-left: 2px;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    margin-top: 56px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Buscador reducido */
+  .search-box .form-control {
+    display: none;
+    /* solo el botón */
+  }
+
+  .search-box .search-btn {
+    border-radius: 30px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+
+  /* Tarjetas más chicas */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 8px;
+    margin: 6px 0;
+  }
+
+  .total-box .numero {
+    font-size: 22px;
+  }
+
+  .small-stat .num {
+    font-size: 14px;
+  }
+
+  /* Filas de lista */
+  .row-item {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .list-body {
+    max-height: 160px;
+  }
+}
+
+
+/* 📱 Móviles medianos (480px a 767px) */
+@media (min-width: 480px) and (max-width: 767.98px) {
+
+  /* Sidebar oculta por defecto */
+  #sidebar {
+    left: -100%;
+    width: 240px;
+    transition: left 220ms ease;
+  }
+
+  #sidebar.mobile-open {
+    left: 0;
+    background: var(--celeste);
+  }
+
+  /* Header ocupa todo el ancho */
+  .app-header {
+    left: 0 !important;
+    right: 0 !important;
+    height: 64px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .welcome-title {
+    font-size: 18px;
+  }
+
+  /* Contenido ocupa todo el ancho */
+  main.app-content {
+    margin-left: 0 !important;
+    margin-top: 64px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  /* Buscador */
+  .search-box .form-control {
+    min-width: 120px;
+    max-width: 160px;
+    font-size: 0.9rem;
+  }
+
+  .search-box .search-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Tarjetas */
+  .panel-card,
+  .left-card,
+  .right-card {
+    padding: 12px;
+    margin: 8px 0;
+  }
+
+  .total-box .numero {
+    font-size: 28px;
+  }
+
+  .small-stat .num {
+    font-size: 16px;
+  }
+
+  /* Listado */
+  .row-item {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .list-body {
+    max-height: 200px;
+  }
+}
+
+
+/* Monitores grandes */
+@media (min-width: 1400px) {
+  main.app-content .container {
+    max-width: 1320px;
+    /* Bootstrap xl container */
+    margin: 0 auto;
+    /* centra contenido */
+  }
+
+  .welcome-title {
+    font-size: 40px;
+    /* más grande en monitores */
+  }
+
+  .search-box .form-control {
+    min-width: 360px;
+    max-width: 520px;
+  }
+}
+
+@media (min-width: 1600px) {
+  main.app-content .container {
+    max-width: 1500px;
+  }
+}
+
+@media (min-width: 1920px) {
+  main.app-content .container {
+    max-width: 1680px;
+  }
+}
+
+/* Teléfonos muy pequeños */
+@media (max-width: 359.98px) {
+  .welcome-title {
+    font-size: 14px;
+  }
+
+  .search-box .search-btn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+
+  main.app-content {
+    padding: 6px;
+  }
+
+  .menu-icon {
+    font-size: 1.1rem;
+  }
+}
+
+/* Sidebar con scroll siempre que el contenido no quepa */
+#sidebar {
+  overflow-y: scroll;
+  /* fuerza scroll */
+  max-height: 100vh;
+  -webkit-overflow-scrolling: touch;
+  /* scroll suave en iOS */
+}
+
+/* Scrollbar personalizado (cuando iOS lo muestre) */
+#sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+  background: var(--linea-claro);
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* Estado normal: header alineado con sidebar cerrado */
+  .app-header {
+    left: 70px; /* igual al ancho colapsado */
+    transition: left 0.3s ease;
+  }
+
+  /* Cuando el menú esté expandido o en hover, solo mover el header */
+  #sidebar.expanded ~ .flex-grow-1 .app-header,
+  #sidebar:hover ~ .flex-grow-1 .app-header {
+    left: 240px; /* mismo ancho que sidebar expandido */
+  }
+}
+
+/*TERMINA CODIGO PARA MENU--------------------------------------------*/
+
+
+
