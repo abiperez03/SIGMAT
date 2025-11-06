@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Cuenta</title>
 
     <!-- Bootstrap CSS -->
@@ -18,56 +19,71 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/supervisor/cuenta.css') }}">
 
-    <!--ICONO-->
-    <link rel="icon" type="image/png" href="/public/img/LETRA_LOGO.png" />
+     <!-- ICONO -->
+    <link rel="icon" type="image/png" href="{{ asset('img/LETRA_LOGO.png') }}" />
+
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 
 <body>
-
 
     <div class="d-flex min-vh-100" id="app-wrapper">
 
         <!-- SIDEBAR -->
         <aside id="sidebar" class="sidebar bg-azul-claro d-flex flex-column align-items-center">
             <div class="sidebar-top w-100 text-center py-3">
-                <!-- image/logo area: ocupa el ancho del menu -->
+                <!-- Logo -->
                 <div class="logo-area w-100 d-flex align-items-center justify-content-center">
-                    <a href="/public/html/supervisor/inicio.html">
-                        <img src="/public/img/LOGO_SIGMAT.png" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
+                    <a href="{{ route('supervisor.inicio') }}">
+                        <img src="{{ asset('img/LOGO_SIGMAT.png') }}" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
                     </a>
-
                 </div>
             </div>
 
             <nav class="nav flex-column w-100 px-1 mt-3" id="menu">
-                <a href="/public/html/supervisor/inicio.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="inicio">
+                <a href="{{ route('supervisor.inicio') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.inicio') ? 'active' : '' }}"
+                    data-name="inicio">
                     <i class="bi bi-house-door-fill menu-icon"></i>
                     <span class="menu-text">Inicio</span>
                 </a>
 
-                <a href="/public/html/supervisor/solicitudes.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="solicitudes">
+                <a href="{{ route('supervisor.solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.solicitudes') ? 'active' : '' }}"
+                    data-name="mis">
                     <i class="bi bi-list-task menu-icon"></i>
                     <span class="menu-text">Solicitudes</span>
                 </a>
 
-                <a href="/public/html/supervisor/reportes.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="reportes">
+                <a href="{{ route('supervisor.reportes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.reportes') ? 'active' : '' }}"
+                    data-name="pdf">
                     <i class="bi bi-file-earmark-pdf-fill menu-icon"></i>
                     <span class="menu-text">Reportes</span>
                 </a>
 
-                <a href="/public/html/notificaciones.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="notificaciones">
+                <a href="{{ route('notificaciones') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('notificaciones') ? 'active' : '' }}"
+                    data-name="noti">
                     <i class="bi bi-bell-fill menu-icon"></i>
                     <span class="menu-text">Notificaciones</span>
                 </a>
 
                 <div class="sidebar-divider my-2 w-100"></div>
 
-                <a href="/public/html/supervisor/cuenta.html" class="nav-link d-flex align-items-center gap-2 menu-item active" data-name="cuenta">
+                <a href="{{ route('supervisor.cuenta') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.cuenta') ? 'active' : '' }}"
+                    data-name="cuenta">
                     <i class="bi bi-person-fill menu-icon"></i>
                     <span class="menu-text">Cuenta</span>
                 </a>
 
-                <a href="/public/html/supervisor/configuracion.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="config">
+                <a href="{{ route('supervisor.configuracion') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.configuracion') ? 'active' : '' }}"
+                    data-name="config">
                     <i class="bi bi-gear-fill menu-icon"></i>
                     <span class="menu-text">Configuración</span>
                 </a>
@@ -77,10 +93,15 @@
                     <span class="menu-text">Ayuda</span>
                 </a>
 
-                <a href="/public/index.html" class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                    class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
                     <i class="bi bi-box-arrow-right menu-icon"></i>
                     <span class="menu-text">Cerrar sesión</span>
                 </a>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
             </nav>
 
         </aside>
@@ -103,108 +124,146 @@
                 <!-- Perfil dentro de la navbar -->
                 <div class="d-flex align-items-center ms-3">
                     <!-- Foto de perfil -->
-                    <a href="/public/html/supervisor/cuenta.html">
-                        <img src="/public/img/icono-perfil.png" alt="Perfil" class="rounded-circle me-2" width="40"
-                            height="40">
+                    <a href="{{ route('supervisor.cuenta') }}" class="profile">
+                        @if (Auth::user()->cuenta && Auth::user()->cuenta->foto_perfil_url)
+                            <img src="{{ asset('storage/' . Auth::user()->cuenta->foto_perfil_url) }}" alt="Perfil">
+                        @else
+                            <img src="{{ asset('img/icono-perfil.png') }}" alt="Perfil">
+                        @endif
                     </a>
 
-
                     <!-- Nombre y rol (solo visible en tablet y desktop) -->
-                    <div class="d-none d-md-block">
-                        <span class="fw-bold text-white">César Flores</span><br>
-                        <small class="text-white">Supervisor general</small>
+                    <div class="d-none d-md-block ms-2">
+                        <span class="fw-bold text-white d-block">
+                            {{ Auth::user()->nombre }} {{ Auth::user()->apellido_paterno }}
+                        </span>
+                        <small class="text-white d-block">{{ Auth::user()->rol->nombre }}</small>
                     </div>
                 </div>
-
 
             </header>
             <!--TERMINA CODIGO PARA MENU----------------------------------------------------------------------------->
 
             <!-- CONTENT -->
             <main class="app-content p-4">
-                <!-- Aquí dejas el espacio para el contenido de cada interfaz -->
                 <div class="container py-4">
                     <div class="row justify-content-center">
                         <div class="col-lg-8">
                             <div class="card shadow-sm rounded-4">
                                 <div class="card-body p-4">
                                     <div class="text-center mb-4">
-
                                         <div class="position-relative d-inline-block">
-                                            <img src="/public/img/icono-perfil.png"
-                                                class="rounded-circle profile-img" id="profileImg">
+                                            @if ($cuenta && $cuenta->foto_perfil_url)
+                                                <img src="{{ asset('storage/' . $cuenta->foto_perfil_url) }}"
+                                                    class="rounded-circle profile-img" id="profileImg"
+                                                    style="width: 150px; height: 150px; object-fit: cover;">
+                                            @else
+                                                <img src="{{ asset('img/icono-perfil.png') }}"
+                                                    class="rounded-circle profile-img" id="profileImg"
+                                                    style="width: 150px; height: 150px; object-fit: cover;">
+                                            @endif
                                             <button type="button"
                                                 class="btn btn-sm btn-dark position-absolute bottom-0 end-0 rounded-circle"
                                                 id="uploadBtn">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
-                                            <!-- input oculto -->
                                             <input type="file" id="fileInput" accept="image/*" class="d-none">
                                         </div>
-
-
                                         <p class="mt-2 fw-semibold">Foto de perfil</p>
                                     </div>
 
                                     <h5 class="text-primary fw-bold mb-3">DATOS PERSONALES</h5>
 
-                                    <!-- Formulario -->
                                     <form id="perfilForm" class="row g-3">
-
-                                        <!-- Nombre -->
                                         <div class="col-md-6">
                                             <label class="form-label">Nombre:</label>
-                                            <input type="text" class="form-control editable" id="nombre">
+                                            <input type="text" class="form-control editable" id="nombre"
+                                                value="{{ $usuario->nombre }}" disabled>
                                         </div>
 
-                                        <!-- Apellido -->
                                         <div class="col-md-6">
-                                            <label class="form-label">Apellido:</label>
-                                            <input type="text" class="form-control editable" id="apellido">
+                                            <label class="form-label">Apellido Paterno:</label>
+                                            <input type="text" class="form-control editable" id="apellido_paterno"
+                                                value="{{ $usuario->apellido_paterno }}" disabled>
                                         </div>
 
-                                        <!-- Correo -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">Apellido Materno:</label>
+                                            <input type="text" class="form-control editable" id="apellido_materno"
+                                                value="{{ $usuario->apellido_materno }}" disabled>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Usuario:</label>
+                                            <input type="text" class="form-control editable" id="usuario"
+                                                value="{{ $usuario->usuario }}" disabled>
+                                        </div>
+
                                         <div class="col-md-6">
                                             <label class="form-label">Correo:</label>
-                                            <input type="email" class="form-control editable" id="correo">
+                                            <input type="email" class="form-control editable" id="correo"
+                                                value="{{ $usuario->correo }}" disabled>
                                         </div>
 
-                                        <!-- Contraseña -->
                                         <div class="col-md-6">
-                                            <label class="form-label">Contraseña:</label>
-                                            <input type="password" class="form-control editable" id="contrasena">
+                                            <label class="form-label">Rol:</label>
+                                            <input type="text" class="form-control"
+                                                value="{{ $usuario->rol->nombre ?? 'Supervisor General' }}" disabled>
                                         </div>
 
-                                    
-                                        <!-- Solo en Perfil Supervisor/Usuario -->
-                                        <div class="col-md-6 perfil-supervisor">
+                                        <div class="col-md-6">
                                             <label class="form-label">Formato de fecha y hora:</label>
-                                            <select class="form-select editable" id="formatoFecha">
+                                            <select class="form-select editable" id="formatoFecha" disabled>
                                                 <option value="dd/mm/yyyy">dd/mm/yyyy</option>
                                                 <option value="mm/dd/yyyy">mm/dd/yyyy</option>
                                                 <option value="yyyy-mm-dd">yyyy-mm-dd</option>
-                                                <option value="24h">24 horas</option>
-                                                <option value="12h">12 horas</option>
                                             </select>
+                                        </div>
+
+                                        <!-- Botón Cambiar Contraseña -->
+                                        <div class="col-12">
+                                            <button type="button" class="btn btn-warning" id="btnCambiarPassword">
+                                                <i class="bi bi-key-fill"></i> Cambiar Contraseña
+                                            </button>
                                         </div>
 
                                         <!-- Firma digital -->
                                         <div class="col-12">
                                             <label class="form-label">Firma digital:</label>
-                                            <div class="border rounded p-2 bg-white">
-                                                <canvas id="signaturePad" class="w-100" height="200"></canvas>
-                                            </div>
-                                            <div class="mt-2">
-                                                <button type="button" class="btn btn-outline-secondary btn-sm"
-                                                    id="clearSignature">Limpiar</button>
+
+                                            @if ($cuenta && $cuenta->firma_url)
+                                                <div id="firmaExistente"
+                                                    class="border rounded p-3 bg-light text-center mb-2">
+                                                    <img src="{{ asset('storage/' . $cuenta->firma_url) }}"
+                                                        alt="Firma" style="max-width: 100%; max-height: 150px;">
+                                                    <div class="mt-2">
+                                                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                                            id="eliminarFirma">
+                                                            <i class="bi bi-trash"></i> Eliminar firma
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            @else
+                                                <div id="firmaExistente" class="d-none"></div>
+                                            @endif
+
+                                            <div id="canvasContainer"
+                                                class="{{ $cuenta && $cuenta->firma_url ? 'd-none' : '' }}">
+                                                <div class="border rounded p-2 bg-white">
+                                                    <canvas id="signaturePad" class="w-100" height="200"></canvas>
+                                                </div>
+                                                <div class="mt-2">
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                                                        id="clearSignature">Limpiar</button>
+                                                    <button type="button" class="btn btn-success btn-sm"
+                                                        id="guardarFirma">Guardar firma</button>
+                                                </div>
                                             </div>
                                         </div>
 
-
-                                        <!-- Botón -->
                                         <div class="col-12 text-center">
                                             <button type="button" class="btn btn-primary px-5"
-                                                id="actionBtn">Guardar</button>
+                                                id="actionBtn">Editar</button>
                                         </div>
                                     </form>
 
@@ -213,7 +272,6 @@
                         </div>
                     </div>
                 </div>
-
             </main>
 
             <!--EMPIEZA CODIGO PARA MENU----------------------------------------------------------------------------->

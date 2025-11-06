@@ -284,97 +284,284 @@ main.app-content {
 }
 
 /* PROFILE */
-.profile img {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  /* aseguras círculo */
+.profile {
+  display: inline-block;
+  position: relative;
 }
 
-.profile-text {
-  margin-left: 4px;
-  white-space: nowrap;
-  /* evita que salte de línea */
+.profile img {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  min-height: 40px;
+  object-fit: cover !important;
+  object-position: center;
+  border: none;
+  border-radius: 50% !important;
+  display: block;
+}
+
+.profile img:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
 }
 
 /*TERMINA CODIGO PARA MENU--------------------------------------------*/
 
-/* CONTENT AREA */
-
 /* Título principal */
-h2.titulo {
-    text-align: center;
-    font-family: 'Bricolaje Grotesco', sans-serif;
-    font-weight: bold;
-    color: #3871c1;
-    /* LETRAS AZUL */
-    margin-top: 30px;
-    margin-bottom: 20px;
-    /* menos espacio debajo del h2 */
+.titulo-principal {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--letras-azul);
+    margin-bottom: 0.5rem;
 }
 
-.boton-solicitud {
-    background-color: #e5edf9;
-    border-radius: 12px;
-    padding: 0.6rem 1rem;
+.subtitulo {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+/* Tarjeta de área */
+.card-area {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.card-area:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--verde);
+}
+
+/* Header del área */
+.card-area-header {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--verde) 100%);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+}
+
+.area-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    cursor: pointer;
-    width: 650px;      /* ancho fijo más pequeño */
-    min-height: 100px;  /* alto más pequeño */
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: none;
+    justify-content: center;
+    backdrop-filter: blur(10px);
 }
 
-.boton-solicitud img {
-    width: 60px;
-    height: 60px;
+.area-icon img {
+    width: 50px;
+    height: 50px;
     object-fit: contain;
-    margin-right: 16px;
+    filter: brightness(0) invert(1);
 }
 
-.icono-boton {
+.area-nombre {
+    color: #ffffff;
+    font-weight: 600;
     font-size: 1.5rem;
-    color: #3871c1;
+    margin-bottom: 0.5rem;
 }
 
-.boton-solicitud span {
-    font-size: 2rem;
+.area-total {
+    margin-top: 0.5rem;
+}
+
+.area-total .badge {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
     font-weight: 500;
-    color: #033653;
 }
 
-.boton-solicitud span:hover {
-    color: var(--blanco);
+/* Estadísticas */
+.card-area-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 1.5rem 1rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
 }
 
-.boton-solicitud:hover {
-  background-color: var(--verde);
-  box-shadow: 0 0 20px #6fc5ff50;
-  transform: scale(1.1);
+.stat-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
 }
 
-.boton-link {
-    text-decoration: none; /* quita subrayado */
-    display: block;        /* que ocupe todo el ancho del botón */
-    cursor: pointer;       /* cursor tipo mano al pasar sobre el botón */
+.stat-item i {
+    font-size: 1.5rem;
 }
 
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
 
-/* Responsive: más pequeño en pantallas chicas */
+.stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.stat-recibidas i {
+    color: #0d6efd;
+}
+
+.stat-recibidas .stat-number {
+    color: #0d6efd;
+}
+
+.stat-prioritarias i {
+    color: #dc3545;
+}
+
+.stat-prioritarias .stat-number {
+    color: #dc3545;
+}
+
+.stat-atendidas i {
+    color: var(--verde);
+}
+
+.stat-atendidas .stat-number {
+    color: var(--verde);
+}
+
+/* Acciones del área */
+.card-area-actions {
+    padding: 1.5rem;
+}
+
+.btn-dropdown {
+    background-color: var(--azul-oscuro);
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.btn-dropdown:hover {
+    background-color: var(--verde);
+    color: #ffffff;
+    transform: scale(1.02);
+}
+
+.btn-dropdown i {
+    margin-right: 0.5rem;
+}
+
+/* Dropdown personalizado */
+.dropdown-menu-custom {
+    border: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.dropdown-menu-custom .dropdown-item {
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    margin-bottom: 0.25rem;
+}
+
+.dropdown-menu-custom .dropdown-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+.dropdown-menu-custom .dropdown-item i {
+    font-size: 1.2rem;
+    margin-right: 0.8rem;
+}
+
+.dropdown-menu-custom .dropdown-item span:first-of-type {
+    flex: 1;
+    font-weight: 500;
+    color: var(--azul-oscuro);
+}
+
+.dropdown-menu-custom .dropdown-item .badge {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+}
+
+.dropdown-divider {
+    margin: 0.5rem 0;
+    opacity: 0.1;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    .boton-solicitud {
-        width: 250px;
-        min-height: 45px;
+    .titulo-principal {
+        font-size: 1.8rem;
     }
-    .icono-boton {
+
+    .subtitulo {
+        font-size: 1rem;
+    }
+
+    .area-nombre {
         font-size: 1.3rem;
     }
-    .boton-solicitud span {
-        font-size: 0.95rem;
+
+    .stat-item i {
+        font-size: 1.2rem;
+    }
+
+    .stat-number {
+        font-size: 1.2rem;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-area-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .area-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .area-icon img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .area-nombre {
+        font-size: 1.2rem;
+    }
+
+    .card-area-stats {
+        padding: 1rem 0.5rem;
+    }
+
+    .stat-item {
+        gap: 0.2rem;
     }
 }
 

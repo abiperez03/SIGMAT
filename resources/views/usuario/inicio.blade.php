@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Inicio</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Inicio - SIGMAT</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -16,54 +17,58 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-   <link rel="stylesheet" href="{{ asset('css/usuario/inicio.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/usuario/inicio.css?v=' . time()) }}">
 
-    <!--ICONO-->
-    <link rel="icon" type="image/png" href="/public/img/LETRA_LOGO.png" />
+    <!-- ICONO -->
+    <link rel="icon" type="image/png" href="{{ asset('img/LETRA_LOGO.png') }}" />
 </head>
 
 <body>
-
 
     <div class="d-flex min-vh-100" id="app-wrapper">
 
         <!-- SIDEBAR -->
         <aside id="sidebar" class="sidebar bg-azul-claro d-flex flex-column align-items-center">
             <div class="sidebar-top w-100 text-center py-3">
-                <!-- image/logo area: ocupa el ancho del menu -->
+                <!-- Logo -->
                 <div class="logo-area w-100 d-flex align-items-center justify-content-center">
-                    <a href="/public/html/usuario/inicio.html">
-                        <img src="/public/img/LOGO_SIGMAT.png" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
+                    <a href="{{ route('usuario.inicio') }}">
+                        <img src="{{ asset('img/LOGO_SIGMAT.png') }}" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
                     </a>
                 </div>
             </div>
 
             <nav class="nav flex-column w-100 px-1 mt-3" id="menu">
-                <a href="/public/html/usuario/inicio.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item active" data-name="inicio">
+                <a href="{{ route('usuario.inicio') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.inicio') ? 'active' : '' }}"
+                    data-name="inicio">
                     <i class="bi bi-house-door-fill menu-icon"></i>
                     <span class="menu-text">Inicio</span>
                 </a>
 
-                <a href="/public/html/usuario/generar_solicitudes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="nueva">
+                <a href="{{ route('usuario.generar_solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.generar_solicitudes') ? 'active' : '' }}"
+                    data-name="nueva">
                     <i class="bi bi-plus-square menu-icon"></i>
                     <span class="menu-text">Nueva solicitud</span>
                 </a>
 
-                <a href="/public/html/usuario/historial_solicitudes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="mis">
+                <a href="{{ route('usuario.historial_solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.historial_solicitudes') ? 'active' : '' }}"
+                    data-name="mis">
                     <i class="bi bi-list-task menu-icon"></i>
                     <span class="menu-text">Mis solicitudes</span>
                 </a>
 
-                <a href="/public/html/usuario/descargar_comprobantes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="pdf">
+                <a href="{{ route('usuario.descargar_comprobantes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.descargar_comprobantes') ? 'active' : '' }}"
+                    data-name="pdf">
                     <i class="bi bi-file-earmark-pdf-fill menu-icon"></i>
-                    <span class="menu-text">Descargar <br>comprobantes</span>
+                    <span class="menu-text">Descargar comprobantes</span>
                 </a>
 
-                <a href="/public/html/notificaciones.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('notificaciones') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('notificaciones') ? 'active' : '' }}"
                     data-name="noti">
                     <i class="bi bi-bell-fill menu-icon"></i>
                     <span class="menu-text">Notificaciones</span>
@@ -71,14 +76,16 @@
 
                 <div class="sidebar-divider my-2 w-100"></div>
 
-                <a href="/public/html/usuario/cuenta.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('usuario.cuenta') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.cuenta') ? 'active' : '' }}"
                     data-name="cuenta">
                     <i class="bi bi-person-fill menu-icon"></i>
                     <span class="menu-text">Cuenta</span>
                 </a>
 
-                <a href="/public/html/usuario/configuracion.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="config">
+                <a href="{{ route('usuario.configuracion') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.configuracion') ? 'active' : '' }}"
+                    data-name="config">
                     <i class="bi bi-gear-fill menu-icon"></i>
                     <span class="menu-text">Configuración</span>
                 </a>
@@ -88,11 +95,15 @@
                     <span class="menu-text">Ayuda</span>
                 </a>
 
-                <a href="/public/index.html" class="d-flex align-items-center gap-2 nav-link menu-item"
-                    data-name="cerrar">
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                    class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
                     <i class="bi bi-box-arrow-right menu-icon"></i>
                     <span class="menu-text">Cerrar sesión</span>
                 </a>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
             </nav>
 
         </aside>
@@ -112,32 +123,32 @@
                     <h1 class="welcome-title mb-0">Bienvenido</h1>
                 </div>
 
-
-
                 <!-- Perfil dentro de la navbar -->
                 <div class="d-flex align-items-center ms-3">
                     <!-- Foto de perfil -->
-                    <a href="/public/html/usuario/cuenta.html">
-                        <img src="/public/img/icono-perfil.png" alt="Perfil" class="rounded-circle me-2" width="40"
-                            height="40">
+                    <a href="{{ route('usuario.cuenta') }}" class="profile">
+                        @if (Auth::user()->cuenta && Auth::user()->cuenta->foto_perfil_url)
+                            <img src="{{ asset('storage/' . Auth::user()->cuenta->foto_perfil_url) }}" alt="Perfil">
+                        @else
+                            <img src="{{ asset('img/icono-perfil.png') }}" alt="Perfil">
+                        @endif
                     </a>
 
-
                     <!-- Nombre y rol (solo visible en tablet y desktop) -->
-                    <div class="d-none d-md-block">
-                        <span class="fw-bold text-white">Yire Díaz</span><br>
-                        <small class="text-white">Solicitante</small>
+                    <div class="d-none d-md-block ms-2">
+                        <span class="fw-bold text-white d-block">
+                            {{ Auth::user()->nombre }} {{ Auth::user()->apellido_paterno }}
+                        </span>
+                        <small class="text-white d-block">{{ Auth::user()->rol->nombre }}</small>
                     </div>
                 </div>
 
-
             </header>
+
             <!--TERMINA CODIGO PARA MENU----------------------------------------------------------------------------->
 
             <!-- CONTENT -->
             <main class="app-content p-4">
-
-                <!--  Espacio para el contenido de cada interfaz -->
                 <div class="dashboard-wrap">
                     <div class="panel-card position-relative">
                         <div class="row g-3">
@@ -146,7 +157,6 @@
                                 <div class="left-card h-100">
                                     <div class="d-flex justify-content-between align-items-start">
                                         <div class="panel-title">SOLICITUDES REALIZADAS</div>
-                                        <!-- espacio para icono pequeño -->
                                         <div
                                             style="width:44px; height:44px; border-radius:10px; background:var(--celeste); display:flex; align-items:center; justify-content:center; border:1px solid var(--linea-claro);">
                                             <i class="bi bi-clipboard-check" style="color:var(--azul-oscuro);"></i>
@@ -159,12 +169,10 @@
                                     <div class="total-box">
                                         <div>
                                             <div style="font-size:12px; opacity:.9;">TOTAL DE SOLICITUDES</div>
-                                            <div class="numero">32</div>
+                                            <div class="numero">{{ $totalSolicitudes }}</div>
                                         </div>
-                                        <!-- placeholder para imagen/ilustración -->
                                         <div
                                             style="width:84px; height:56px; border-radius:8px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.03)); display:flex; align-items:center; justify-content:center;">
-                                            <!-- Imagen svg o png aquí -->
                                             <i class="bi bi-bar-chart-line-fill"
                                                 style="font-size:28px; color:#dceff6;"></i>
                                         </div>
@@ -172,25 +180,22 @@
 
                                     <!-- pequeñas estadísticas -->
                                     <div class="stats-grid">
-                                        <div class="small-stat">
-                                            <!-- icono-->
-                                            <i class="bi bi-gear-fill"
-                                                style="font-size:20px; color:var(--azul-oscuro);"></i>
-                                            <div class="num mt-2">12</div>
-                                            <div class="lbl">Mantenimiento</div>
-                                        </div>
-                                        <div class="small-stat">
-                                            <i class="bi bi-laptop-fill"
-                                                style="font-size:20px; color:var(--azul-oscuro);"></i>
-                                            <div class="num mt-2">25</div>
-                                            <div class="lbl">Centro de cómputo</div>
-                                        </div>
-                                        <div class="small-stat">
-                                            <i class="bi bi-journal-text"
-                                                style="font-size:20px; color:var(--azul-oscuro);"></i>
-                                            <div class="num mt-2">278</div>
-                                            <div class="lbl">Recursos y materiales</div>
-                                        </div>
+                                        @foreach ($solicitudesPorArea as $areaData)
+                                            <div class="small-stat">
+                                                @if ($areaData['nombre'] == 'Mantenimiento')
+                                                    <i class="bi bi-gear-fill"
+                                                        style="font-size:20px; color:var(--azul-oscuro);"></i>
+                                                @elseif($areaData['nombre'] == 'Cómputo')
+                                                    <i class="bi bi-laptop-fill"
+                                                        style="font-size:20px; color:var(--azul-oscuro);"></i>
+                                                @else
+                                                    <i class="bi bi-journal-text"
+                                                        style="font-size:20px; color:var(--azul-oscuro);"></i>
+                                                @endif
+                                                <div class="num mt-2">{{ $areaData['cantidad'] }}</div>
+                                                <div class="lbl">{{ $areaData['nombre'] }}</div>
+                                            </div>
+                                        @endforeach
                                     </div>
 
                                     <!-- actividad reciente -->
@@ -201,19 +206,24 @@
                                                 Actividad reciente
                                             </div>
                                             <div style="font-size:18px; color:var(--gris-letras); margin-top:6px;">
-                                                <div><span
-                                                        style="display:inline-block;width:10px;height:10px;background:var(--verde);border-radius:50%;margin-right:6px;"></span>25%
-                                                    Centro de cómputo</div>
-                                                <div><span
-                                                        style="display:inline-block;width:10px;height:10px;background:#bfe0d1;border-radius:50%;margin-right:6px;"></span>8%
-                                                    Recursos y materiales</div>
-                                                <div><span
-                                                        style="display:inline-block;width:10px;height:10px;background:#b0ddea;border-radius:50%;margin-right:6px;"></span>12%
-                                                    Mantenimiento</div>
+                                                @foreach ($porcentajes as $index => $item)
+                                                    <div>
+                                                        @if ($index == 0)
+                                                            <span
+                                                                style="display:inline-block;width:10px;height:10px;background:var(--verde);border-radius:50%;margin-right:6px;"></span>
+                                                        @elseif($index == 1)
+                                                            <span
+                                                                style="display:inline-block;width:10px;height:10px;background:#bfe0d1;border-radius:50%;margin-right:6px;"></span>
+                                                        @else
+                                                            <span
+                                                                style="display:inline-block;width:10px;height:10px;background:#b0ddea;border-radius:50%;margin-right:6px;"></span>
+                                                        @endif
+                                                        {{ $item['porcentaje'] }}% {{ $item['nombre'] }}
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
 
@@ -227,14 +237,14 @@
                                                 Ordenar por <strong id="ordenarBtn"
                                                     style="cursor:pointer;">Reciente</strong>
                                             </div>
-
                                         </div>
 
                                         <div class="actions-top">
                                             <button class="btn-custom btn-imprimir" id="btnPrint" title="Imprimir">
                                                 <i class="bi bi-printer-fill"></i> Imprimir
                                             </button>
-                                            <button class="btn-custom btn-compartir" id="btnShare" title="Compartir">
+                                            <button class="btn-custom btn-compartir" id="btnShare"
+                                                title="Compartir">
                                                 <i class="bi bi-share-fill"></i> Compartir
                                             </button>
                                         </div>
@@ -242,45 +252,46 @@
 
                                     <!-- header "pastilla" -->
                                     <div class="list-header mt-3">
-                                        <div style="width:35%; font-weight:700;">Folio</div>
-                                        <div style="width:40%; font-weight:700;">Fecha</div>
-                                        <div style="width:25%; font-weight:700;">Estatus</div>
+                                        <div style="font-weight:700;">Folio</div>
+                                        <div style="font-weight:700;">Fecha</div>
+                                        <div style="font-weight:700;">Estatus</div>
                                     </div>
 
-                                    <!-- tabla simulada -->
+                                    <!-- tabla -->
                                     <div class="list-table mt-2">
                                         <div class="list-body" id="listBody">
-                                            <!-- filas generadas por JS (simuladas) -->
+                                            <!-- Las filas se generarán por JS -->
                                         </div>
 
-                                        <!-- mostrar mas -->
-                                        <div class="mostrar-mas" id="mostrarMasBtn">Mostrar más solicitudes <i
-                                                class="bi bi-chevron-down"></i></div>
+                                        @if ($solicitudes->count() > 6)
+                                            <div class="mostrar-mas" id="mostrarMasBtn">
+                                                Mostrar más solicitudes <i class="bi bi-chevron-down"></i>
+                                            </div>
+                                        @endif
                                     </div>
-
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Modal detalle (ejemplo) -->
+                <!-- Modal detalle -->
                 <div class="modal fade" id="detalleModal" tabindex="-1" aria-hidden="true">
                     <div class="modal-dialog modal-md modal-dialog-centered">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title">Detalle de solicitud</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Cerrar"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                             </div>
                             <div class="modal-body">
-                                <p id="detalleContent">Aquí se mostrará el detalle de la solicitud (ejemplo)</p>
+                                <p id="detalleContent"></p>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </main>
+
+
 
             <!--EMPIEZA CODIGO PARA MENU----------------------------------------------------------------------------->
         </div>
@@ -309,12 +320,15 @@
         </div>
     </div>
 
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <!-- Bootstrap JS y dependencias -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- JS -->
     <script src="{{ asset('js/usuario/inicio.js') }}"></script>
-
 </body>
 
 </html>

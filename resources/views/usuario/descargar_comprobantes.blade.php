@@ -18,8 +18,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/usuario/descargar_comprobantes.css') }}">
 
-    <!--ICONO-->
-    <link rel="icon" type="image/png" href="/public/img/LETRA_LOGO.png" />
+      <!-- ICONO -->
+    <link rel="icon" type="image/png" href="{{ asset('img/LETRA_LOGO.png') }}" />
 </head>
 
 <body>
@@ -30,41 +30,45 @@
         <!-- SIDEBAR -->
         <aside id="sidebar" class="sidebar bg-azul-claro d-flex flex-column align-items-center">
             <div class="sidebar-top w-100 text-center py-3">
-                <!-- image/logo area: ocupa el ancho del menu -->
+                <!-- Logo -->
                 <div class="logo-area w-100 d-flex align-items-center justify-content-center">
-                    <a href="/public/html/usuario/inicio.html">
-                        <img src="/public/img/LOGO_SIGMAT.png" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
+                    <a href="{{ route('usuario.inicio') }}">
+                        <img src="{{ asset('img/LOGO_SIGMAT.png') }}" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
                     </a>
-
                 </div>
             </div>
 
             <nav class="nav flex-column w-100 px-1 mt-3" id="menu">
-                <a href="/public/html/usuario/inicio.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('usuario.inicio') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.inicio') ? 'active' : '' }}"
                     data-name="inicio">
                     <i class="bi bi-house-door-fill menu-icon"></i>
                     <span class="menu-text">Inicio</span>
                 </a>
 
-                <a href="/public/html/usuario/generar_solicitudes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="nueva">
+                <a href="{{ route('usuario.generar_solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.generar_solicitudes') ? 'active' : '' }}"
+                    data-name="nueva">
                     <i class="bi bi-plus-square menu-icon"></i>
                     <span class="menu-text">Nueva solicitud</span>
                 </a>
 
-                <a href="/public/html/usuario/historial_solicitudes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="mis">
+                <a href="{{ route('usuario.historial_solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.historial_solicitudes') ? 'active' : '' }}"
+                    data-name="mis">
                     <i class="bi bi-list-task menu-icon"></i>
                     <span class="menu-text">Mis solicitudes</span>
                 </a>
 
-                <a href="/public/html/usuario/descargar_comprobantes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item active" data-name="pdf">
+                <a href="{{ route('usuario.descargar_comprobantes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.descargar_comprobantes') ? 'active' : '' }}"
+                    data-name="pdf">
                     <i class="bi bi-file-earmark-pdf-fill menu-icon"></i>
-                    <span class="menu-text">Descargar <br>comprobantes</span>
+                    <span class="menu-text">Descargar comprobantes</span>
                 </a>
 
-                <a href="/public/html/notificaciones.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('notificaciones') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('notificaciones') ? 'active' : '' }}"
                     data-name="noti">
                     <i class="bi bi-bell-fill menu-icon"></i>
                     <span class="menu-text">Notificaciones</span>
@@ -72,14 +76,16 @@
 
                 <div class="sidebar-divider my-2 w-100"></div>
 
-                <a href="/public/html/usuario/cuenta.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('usuario.cuenta') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.cuenta') ? 'active' : '' }}"
                     data-name="cuenta">
                     <i class="bi bi-person-fill menu-icon"></i>
                     <span class="menu-text">Cuenta</span>
                 </a>
 
-                <a href="/public/html/usuario/configuracion.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="config">
+                <a href="{{ route('usuario.configuracion') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.configuracion') ? 'active' : '' }}"
+                    data-name="config">
                     <i class="bi bi-gear-fill menu-icon"></i>
                     <span class="menu-text">Configuración</span>
                 </a>
@@ -89,11 +95,15 @@
                     <span class="menu-text">Ayuda</span>
                 </a>
 
-                <a href="/public/index.html" class="d-flex align-items-center gap-2 nav-link menu-item"
-                    data-name="cerrar">
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                    class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
                     <i class="bi bi-box-arrow-right menu-icon"></i>
                     <span class="menu-text">Cerrar sesión</span>
                 </a>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
             </nav>
 
         </aside>
@@ -113,26 +123,30 @@
                     <h1 class="welcome-title mb-0">Bienvenido</h1>
                 </div>
 
-
-
                 <!-- Perfil dentro de la navbar -->
                 <div class="d-flex align-items-center ms-3">
                     <!-- Foto de perfil -->
-                    <a href="/public/html/usuario/cuenta.html">
-                        <img src="/public/img/icono-perfil.png" alt="Perfil" class="rounded-circle me-2" width="40"
-                            height="40">
+                    <a href="{{ route('usuario.cuenta') }}" class="profile">
+                        @if(Auth::user()->cuenta && Auth::user()->cuenta->foto_perfil_url)
+                        <img src="{{ asset('storage/' . Auth::user()->cuenta->foto_perfil_url) }}"
+                            alt="Perfil">
+                        @else
+                        <img src="{{ asset('img/icono-perfil.png') }}"
+                            alt="Perfil">
+                        @endif
                     </a>
 
-
                     <!-- Nombre y rol (solo visible en tablet y desktop) -->
-                    <div class="d-none d-md-block">
-                        <span class="fw-bold text-white">Yire Díaz</span><br>
-                        <small class="text-white">Solicitante</small>
+                    <div class="d-none d-md-block ms-2">
+                        <span class="fw-bold text-white d-block">
+                            {{ Auth::user()->nombre }} {{ Auth::user()->apellido_paterno }}
+                        </span>
+                        <small class="text-white d-block">{{ Auth::user()->rol->nombre }}</small>
                     </div>
                 </div>
 
-
             </header>
+
             <!--TERMINA CODIGO PARA MENU----------------------------------------------------------------------------->
 
             <!-- CONTENT -->

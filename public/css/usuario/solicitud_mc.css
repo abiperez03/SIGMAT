@@ -288,94 +288,410 @@ main.app-content {
 
 
 /* PROFILE */
-.profile img {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  /* aseguras círculo */
+.profile {
+  display: inline-block;
+  position: relative;
 }
 
-.profile-text {
-  margin-left: 4px;
-  white-space: nowrap;
-  /* evita que salte de línea */
+.profile img {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  min-height: 40px;
+  object-fit: cover !important;
+  object-position: center;
+  border: none;
+  border-radius: 50% !important;
+  display: block;
+}
+
+.profile img:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
 }
 
 /*TERMINA CODIGO PARA MENU---------------------------------------------------*/
 
-.text-azul {
-    color: var(--letras-azul);
-    margin-top: 5px;
+h3 {
+  color: var(--letras-azul);
+  font-size: 28px;
+  font-weight: 700;
 }
 
-#folioBadge{
-  background-color: var(--verde);
+/* Contenedor principal */
+.app-content {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e5edf9 100%);
+}
+
+/* Card principal del formulario */
+.card {
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(3, 54, 83, 0.12);
+  border: 1px solid var(--celeste);
+}
+
+.card-body {
+  padding: 2.5rem;
+}
+
+/* Título principal */
+.card h3 {
+  color: var(--azul-oscuro);
+  font-weight: 700;
+  font-size: 24px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.card h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--verde), var(--celeste-claro));
+  border-radius: 2px;
+}
+
+/* Labels del formulario */
+.form-label {
+  color: var(--azul-oscuro);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Inputs y selects */
+.form-control,
+.form-select {
+  border: 2px solid var(--celeste);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--azul-oscuro);
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 4px rgba(130, 180, 142, 0.1);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: var(--gris-letras);
+  opacity: 0.7;
+}
+
+/* Textarea */
+textarea.form-control {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Folio badge */
+#folioBadge {
+  background: linear-gradient(135deg, var(--verde), #6fa17c);
+  color: var(--blanco);
   font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(130, 180, 142, 0.3);
 }
 
-#firmaPreview{
-  color: var(--blanco);
+/* Alerts */
+.alert {
+  border-radius: 12px;
+  border-left: 4px solid;
+  padding: 16px;
 }
 
-#btn-firma{
-  border: var(--azul-oscuro);
-  color: var(--blanco);
-  background-color: var(--azul-oscuro);
-}
-
-#btn-firma:hover{
-  background-color: var(--verde);
+.alert-info {
+  background: rgba(229, 237, 249, 0.5);
+  border-left-color: var(--letras-azul);
   color: var(--azul-oscuro);
 }
 
-
-input[type="checkbox"] {
-    appearance: none; /* Quita el estilo por defecto */
-    -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
-    border: 2px solid var(--azul-oscuro);
-    border-radius: 4px;
-    cursor: pointer;
-    position: relative;
-  }
-
-  input[type="checkbox"]:checked {
-    background-color: var(--verde); /* Fondo cuando está marcado */
-    border-color: var(--verde);
-  }
-
-  input[type="checkbox"]:checked::after {
-    
-    color: white;
-    position: absolute;
-    top: -2px;
-    left: 3px;
-    font-size: 16px;
-  }
-
-#saveSignatureBtn{
-  background-color: var(--azul-oscuro);
+.alert-warning {
+  background: rgba(255, 193, 7, 0.1);
+  border-left-color: #ffc107;
+  color: var(--azul-oscuro);
 }
 
-#saveSignatureBtn:hover{
-   background-color: var(--verde);
+.alert-success {
+  background: rgba(130, 180, 142, 0.1);
+  border-left-color: var(--verde);
+  color: var(--azul-oscuro);
 }
 
-#btn-enviar{
-  background-color: var(--azul-oscuro);
+.alert ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+/* Botón ver firma */
+#btn-ver-firma {
+  background: var(--blanco);
+  border: 2px solid var(--verde);
+  color: var(--verde);
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#btn-ver-firma:hover {
+  background: var(--verde);
   color: var(--blanco);
-  margin-top: 50px;
-
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(130, 180, 142, 0.3);
 }
 
-#btn-enviar:hover{
+/* Preview de firma */
+#firmaPreview {
+  border: 2px solid var(--celeste);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--blanco);
+  box-shadow: 0 2px 8px rgba(3, 54, 83, 0.08);
+  max-height: 120px;
+}
+
+/* Preview de imagen */
+.img-preview {
+  border: 2px solid var(--celeste);
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--blanco);
+  box-shadow: 0 2px 8px rgba(3, 54, 83, 0.08);
+}
+
+/* Checkbox personalizado */
+.form-check-input {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--azul-oscuro);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
   background-color: var(--verde);
-  
+  border-color: var(--verde);
 }
 
+.form-check-input:focus {
+  box-shadow: 0 0 0 4px rgba(130, 180, 142, 0.2);
+  border-color: var(--verde);
+}
+
+.form-check-label {
+  color: var(--rojo);
+  font-weight: 600;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+/* Input de archivo */
+input[type="file"] {
+  padding: 12px;
+  border: 2px dashed var(--celeste);
+  border-radius: 10px;
+  background: rgba(229, 237, 249, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+  border-color: var(--verde);
+  background: rgba(130, 180, 142, 0.1);
+}
+
+/* Textos pequeños */
+small.text-muted {
+  color: var(--gris-letras);
+  font-size: 13px;
+}
+
+/* Badges */
+.badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.badge.bg-success {
+  background: var(--verde) !important;
+}
+
+.badge.bg-secondary {
+  background: var(--gris-letras) !important;
+}
+
+/* Botón principal */
+#btn-enviar {
+  background: linear-gradient(135deg, var(--azul-oscuro));
+  color: var(--blanco);
+  border: none;
+  border-radius: 25px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(3, 54, 83, 0.3);
+  transition: all 0.3s ease;
+  margin-top: 30px;
+}
+
+#btn-enviar:hover {
+  background: linear-gradient(135deg, var(--verde), #6fa17c);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(130, 180, 142, 0.4);
+}
+
+#btn-enviar:active {
+  transform: translateY(-1px);
+}
+
+/* Links */
+.alert-link {
+  color: var(--letras-azul);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.alert-link:hover {
+  color: var(--azul-oscuro);
+}
+
+/* Separadores visuales entre secciones */
+.mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .card h3 {
+    font-size: 20px;
+  }
+
+  #btn-enviar {
+    width: 100%;
+    padding: 12px 30px;
+  }
+
+  .form-control,
+  .form-select {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Animación al cargar */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* SweetAlert2 personalizado */
+.swal2-popup {
+  border-radius: 20px !important;
+  border: 2px solid var(--celeste) !important;
+}
+
+.swal2-title {
+  color: var(--azul-oscuro) !important;
+  font-weight: 700 !important;
+}
+
+.swal2-html-container {
+  color: var(--gris-letras) !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: var(--verde) !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: var(--verde) !important;
+}
+
+.swal2-confirm {
+  background: linear-gradient(135deg, var(--verde), #6fa17c) !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 12px 30px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(130, 180, 142, 0.3) !important;
+}
+
+.swal2-confirm:hover {
+  background: linear-gradient(135deg, #6fa17c, var(--verde)) !important;
+  transform: translateY(-2px);
+}
+
+.swal2-cancel {
+  background: var(--gris-letras) !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 12px 30px !important;
+  font-weight: 600 !important;
+}
+
+.swal2-cancel:hover {
+  background: #6d6d6d !important;
+}
+
+.swal2-styled.swal2-confirm.bg-primary {
+  background: var(--letras-azul) !important;
+}
+
+.badge.bg-primary.fs-5 {
+  background: linear-gradient(135deg, var(--letras-azul), var(--celeste-boton)) !important;
+  padding: 12px 24px !important;
+  border-radius: 25px !important;
+  font-size: 18px !important;
+}
+
+/* Icono de check verde */
+.swal2-icon.swal2-success {
+  border-color: var(--verde) !important;
+}
+
+/* Spinner de loading */
+.swal2-loader {
+  border-color: var(--verde) transparent var(--verde) transparent !important;
+}
+
+/* Badge del folio en modal de éxito */
+.swal2-html-container .badge.bg-primary.fs-5 {
+  background: var(--celeste) !important;
+  color: var(--azul-oscuro) !important;
+  padding: 12px 24px !important;
+  border-radius: 25px !important;
+  font-size: 18px !important;
+  box-shadow: 0 4px 12px rgba(3, 54, 83, 0.3) !important;
+}
 
 /*EMPIEZA CODIGO PARA MENU--------------------------------------------*/
 
@@ -502,7 +818,7 @@ input[type="checkbox"] {
     padding: 0 1rem;
     left: 50px;
     right: 0 !important;
-    z-index: 1000;     
+    z-index: 1000;
   }
 
   .welcome-title {
@@ -821,20 +1137,20 @@ input[type="checkbox"] {
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
+
   /* Estado normal: header alineado con sidebar cerrado */
   .app-header {
-    left: 70px; /* igual al ancho colapsado */
+    left: 70px;
+    /* igual al ancho colapsado */
     transition: left 0.3s ease;
   }
 
   /* Cuando el menú esté expandido o en hover, solo mover el header */
-  #sidebar.expanded ~ .flex-grow-1 .app-header,
-  #sidebar:hover ~ .flex-grow-1 .app-header {
-    left: 240px; /* mismo ancho que sidebar expandido */
+  #sidebar.expanded~.flex-grow-1 .app-header,
+  #sidebar:hover~.flex-grow-1 .app-header {
+    left: 240px;
+    /* mismo ancho que sidebar expandido */
   }
 }
 
 /*TERMINA CODIGO PARA MENU--------------------------------------------*/
-
-
-

@@ -1,296 +1,292 @@
-// Manejo del menú, activación y búsqueda.
-// Se asume que el HTML tiene los ids: sidebar, btn-hamburger, btn-search, search-input
-
+// Manejo del menú, activación y búsqueda
 document.addEventListener("DOMContentLoaded", function () {
-  const sidebar = document.getElementById("sidebar");
-  const hamburger = document.getElementById("btn-hamburger");
-  const menuItems = document.querySelectorAll("#menu .menu-item");
-  const btnSearch = document.getElementById("btn-search");
-  const searchInput = document.getElementById("search-input");
-  const searchModal = new bootstrap.Modal(
-    document.getElementById("searchModal")
-  );
-  const searchResultText = document.getElementById("searchResultText");
+    const sidebar = document.getElementById("sidebar");
+    const hamburger = document.getElementById("btn-hamburger");
+    const menuItems = document.querySelectorAll("#menu .menu-item");
 
-  // Selecciona el área de contenido donde se quiere buscar
-  const contentArea = document.querySelector(".placeholder-area");
-
-  // 1) Menu active state: al hacer click resalta la opción
-  menuItems.forEach((item) => {
-    item.addEventListener("click", function () {
-      menuItems.forEach((i) => i.classList.remove("active"));
-      this.classList.add("active");
-
-      const name = this.getAttribute("data-name");
-      const contentTitle = document.querySelector(".placeholder-area h3");
-      if (contentTitle) contentTitle.textContent = `Vista: ${name}`;
-    });
-  });
-
-  // 2) Botón hamburger (móvil): abrir/cerrar sidebar
-  hamburger.addEventListener("click", function () {
-    sidebar.classList.toggle("mobile-open");
-  });
-
-  // 3) Si el usuario hace click fuera del sidebar en móvil, cerrarlo
-  document.addEventListener("click", function (e) {
-    const target = e.target;
-    const isClickInsideSidebar =
-      sidebar.contains(target) || hamburger.contains(target);
-    if (window.innerWidth <= 767 && !isClickInsideSidebar) {
-      sidebar.classList.remove("mobile-open");
-    }
-  });
-
-  // 4) Búsqueda con botón: abre modal con lo que escribió
-  btnSearch.addEventListener("click", function () {
-    const query = searchInput ? searchInput.value.trim() : "";
-
-    if (!query) {
-      searchResultText.textContent = "Escribe algo para buscar.";
-    } else {
-      searchResultText.textContent = `Buscando: "${query}" (conecta aquí tu lógica o API).`;
-    }
-
-    searchModal.show();
-  });
-
-// 4-b) 🔎 Búsqueda en tiempo real dentro del <main>
-if (searchInput) {
-  searchInput.addEventListener("input", function () {
-    const query = this.value.trim();
-
-    // Selecciona el área completa del main
-    const mainContent = document.querySelector("main");
-    if (!mainContent) return;
-
-    // Restaurar contenido original
-    const allTexts = mainContent.querySelectorAll("[data-original-text]");
-    allTexts.forEach(el => {
-      el.innerHTML = el.getAttribute("data-original-text");
+    // 1) Menu active state: ya se maneja con Laravel en el blade
+    // Pero si quieres agregar efectos adicionales:
+    menuItems.forEach((item) => {
+        item.addEventListener("click", function () {
+            // Si quieres animaciones adicionales al hacer click
+            // puedes agregarlas aquí
+        });
     });
 
-    if (!query) return;
-
-    // Buscar en párrafos, encabezados, listas, etc. dentro de <main>
-    const elements = mainContent.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, div");
-
-    elements.forEach(el => {
-      const text = el.textContent;
-      if (!el.hasAttribute("data-original-text")) {
-        el.setAttribute("data-original-text", el.innerHTML);
-      }
-
-      if (text.toLowerCase().includes(query.toLowerCase())) {
-        const regex = new RegExp(`(${query})`, "gi");
-        el.innerHTML = text.replace(regex, "<mark>$1</mark>");
-      }
-    });
-  });
-}
-
-  // 5) Soporte touch en sidebar
-  let touchStartX = 0;
-  sidebar.addEventListener("touchstart", (e) => {
-    touchStartX = e.touches[0].clientX;
-  });
-
-  // 6) Expandir/cerrar sidebar con hover en escritorio
-  sidebar.addEventListener("mouseenter", () => {
-    if (window.innerWidth > 767) sidebar.classList.add("expanded");
-  });
-  sidebar.addEventListener("mouseleave", () => {
-    if (window.innerWidth > 767) sidebar.classList.remove("expanded");
-  });
-
-  // 7) Ajustes al redimensionar
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 767) {
-      sidebar.classList.remove("mobile-open");
+    // 2) Botón hamburger (móvil): abrir/cerrar sidebar
+    if (hamburger) {
+        hamburger.addEventListener("click", function () {
+            sidebar.classList.toggle("mobile-open");
+        });
     }
-  });
+
+    // 3) Si el usuario hace click fuera del sidebar en móvil, cerrarlo
+    document.addEventListener("click", function (e) {
+        const target = e.target;
+        const isClickInsideSidebar =
+            sidebar.contains(target) ||
+            (hamburger && hamburger.contains(target));
+
+        if (window.innerWidth <= 767 && !isClickInsideSidebar) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+
+    // 4) Expandir/cerrar sidebar con hover en escritorio
+    sidebar.addEventListener("mouseenter", () => {
+        if (window.innerWidth > 767) {
+            sidebar.classList.add("expanded");
+        }
+    });
+
+    sidebar.addEventListener("mouseleave", () => {
+        if (window.innerWidth > 767) {
+            sidebar.classList.remove("expanded");
+        }
+    });
+
+    // 5) Ajustes al redimensionar
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 767) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+
+    // 6) Prevenir comportamiento por defecto en enlaces con #
+    const linksWithHash = document.querySelectorAll('a[href="#"]');
+    linksWithHash.forEach((link) => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+        });
+    });
 });
 
 //TERMINA CODIGO PARA MENU----------------------------------------------------------------------------------------------
 
-// === Folio placeholder (simulación) ===
-if (!localStorage.getItem("folioCounter"))
-  localStorage.setItem("folioCounter", "2");
+// ==============================================
+// SOLICITUD DE MANTENIMIENTO CORRECTIVO
+// ==============================================
 
-const tipoSelect = document.querySelector("select.form-select"); // tu select no tenía id
+const tipoSelect = document.getElementById("selectTipo");
 const folioBadge = document.getElementById("folioBadge");
-const inputImagen = document.querySelector('input[type="file"]'); // tu input file
+const inputImagen = document.getElementById("inputImagen");
 const firmaPreview = document.getElementById("firmaPreview");
-const btnOpenSignature = document.getElementById("btn-firma"); // en tu HTML sí está como btn-firma
-const signatureCanvas = document.getElementById("signatureCanvas");
-const clearSignatureBtn = document.getElementById("clearSignatureBtn");
-const saveSignatureBtn = document.getElementById("saveSignatureBtn");
-const formSolicitud = document.querySelector("form"); // tu <form> no tenía id
-const signatureModal = new bootstrap.Modal(document.getElementById("signatureModal"));
+const formSolicitud = document.getElementById("formSolicitud");
+const tipoSolicitudHidden = document.getElementById("tipoSolicitudHidden");
+const btnVerFirma = document.getElementById("btn-ver-firma");
 
-function updateFolio() {
-  const counter = parseInt(localStorage.getItem("folioCounter") || "2", 10);
-  const tipo =
-    tipoSelect.value === "Mantenimiento"
-      ? "F"
-      : tipoSelect.value === "Centro de cómputo"
-      ? "C"
-      : "R";
-  // Folio en formato F01M, C01M, etc.
-  folioBadge.textContent = `${tipo}${String(counter).padStart(2, "0")}M`;
-}
-updateFolio();
-tipoSelect.addEventListener("change", updateFolio);
-
-// === Imagen preview al seleccionar archivo ===
-inputImagen.addEventListener("change", function (e) {
-  const file = e.target.files[0];
-  if (!file) {
-    return;
-  }
-  const url = URL.createObjectURL(file);
-  const preview = document.createElement("img");
-  preview.src = url;
-  preview.className = "mt-2 border rounded";
-  preview.style.maxHeight = "120px";
-
-  // Quitar previas si había
-  if (inputImagen.nextSibling) {
-    inputImagen.parentNode.querySelectorAll("img").forEach((el) => el.remove());
-  }
-  inputImagen.parentNode.appendChild(preview);
+// Configuración global de SweetAlert2
+const swalWithCustomStyle = Swal.mixin({
+    customClass: {
+        confirmButton: 'swal-btn-confirm',
+        cancelButton: 'swal-btn-cancel'
+    },
+    buttonsStyling: false
 });
 
-// === Firma ===
-const ctx = signatureCanvas.getContext("2d");
-let drawing = false;
-let lastX = 0,
-  lastY = 0;
+// ==============================================
+// ACTUALIZAR FOLIO SEGÚN ÁREA SELECCIONADA
+// ==============================================
+if (tipoSelect) {
+    tipoSelect.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const areaNombre = selectedOption.getAttribute("data-nombre");
 
-function resizeCanvas() {
-  const ratio = Math.max(window.devicePixelRatio || 1, 1);
-  const rect = signatureCanvas.getBoundingClientRect();
-  signatureCanvas.width = rect.width * ratio;
-  signatureCanvas.height = rect.height * ratio;
-  ctx.scale(ratio, ratio);
-  ctx.lineWidth = 2.5;
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "#111";
+        if (!areaNombre) {
+            folioBadge.innerHTML = '<i class="bi bi-hourglass-split"></i> Pendiente de asignación';
+            folioBadge.className = "badge bg-secondary";
+            tipoSolicitudHidden.value = "";
+            return;
+        }
+
+        let prefijo = "S";
+        let colorBadge = "primary";
+
+        if (areaNombre.toLowerCase().includes("mantenimiento")) {
+            prefijo = "F";
+            colorBadge = "primary";
+        } else if (areaNombre.toLowerCase().includes("cómputo") || areaNombre.toLowerCase().includes("computo")) {
+            prefijo = "C";
+            colorBadge = "info";
+        } else if (areaNombre.toLowerCase().includes("recursos")) {
+            prefijo = "R";
+            colorBadge = "success";
+        }
+
+        folioBadge.innerHTML = `<i class="bi bi-file-earmark-text"></i> ${prefijo}##M (se generará al enviar)`;
+        folioBadge.className = `badge bg-${colorBadge}`;
+        tipoSolicitudHidden.value = areaNombre;
+    });
 }
 
-//  Botón Firmar
-btnOpenSignature.addEventListener("click", () => {
-  const firmaGuardada = localStorage.getItem("firmaUsuario");
-  if (firmaGuardada) {
-    // Ya hay firma en el perfil → mostrarla
-    firmaPreview.src = firmaGuardada;
-    firmaPreview.classList.remove("d-none");
-  } else {
-    // No hay firma → abrir modal
-    signatureModal.show();
-    setTimeout(resizeCanvas, 150);
-    ctx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
-  }
-});
+// ==============================================
+// PREVIEW DE IMAGEN
+// ==============================================
+if (inputImagen) {
+    inputImagen.addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
 
-function getPos(e) {
-  const rect = signatureCanvas.getBoundingClientRect();
-  if (e.touches && e.touches[0]) {
-    return {
-      x: e.touches[0].clientX - rect.left,
-      y: e.touches[0].clientY - rect.top,
-    };
-  } else {
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  }
+        if (file.size > 2 * 1024 * 1024) {
+            Swal.fire({
+                icon: "error",
+                title: "Archivo muy grande",
+                text: "La imagen no debe superar los 2MB",
+                confirmButtonColor: "#82b48e"
+            });
+            this.value = "";
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            Swal.fire({
+                icon: "error",
+                title: "Tipo de archivo no válido",
+                text: "Solo se permiten imágenes (JPG, PNG)",
+                confirmButtonColor: "#82b48e"
+            });
+            this.value = "";
+            return;
+        }
+
+        const url = URL.createObjectURL(file);
+        const prevPreview = this.parentNode.querySelector(".img-preview");
+        if (prevPreview) prevPreview.remove();
+
+        const preview = document.createElement("img");
+        preview.src = url;
+        preview.className = "mt-2 border rounded img-preview";
+        preview.style.maxHeight = "150px";
+        preview.style.display = "block";
+        this.parentNode.appendChild(preview);
+    });
 }
 
-signatureCanvas.addEventListener("mousedown", (e) => {
-  drawing = true;
-  const pos = getPos(e);
-  lastX = pos.x;
-  lastY = pos.y;
-});
-signatureCanvas.addEventListener(
-  "touchstart",
-  (e) => {
-    e.preventDefault();
-    drawing = true;
-    const pos = getPos(e);
-    lastX = pos.x;
-    lastY = pos.y;
-  },
-  { passive: false }
-);
-
-function drawLineTo(x, y) {
-  ctx.beginPath();
-  ctx.moveTo(lastX, lastY);
-  ctx.lineTo(x, y);
-  ctx.stroke();
-  lastX = x;
-  lastY = y;
+// ==============================================
+// VER FIRMA
+// ==============================================
+if (btnVerFirma && tieneFirma) {
+    btnVerFirma.addEventListener("click", () => {
+        Swal.fire({
+            title: "Tu firma registrada",
+            imageUrl: firmaPreview.src,
+            imageAlt: "Firma del usuario",
+            html: '<p class="mt-2">Esta es tu firma oficial registrada en el sistema.</p>',
+            confirmButtonText: "Cerrar",
+            confirmButtonColor: "#82b48e",
+            width: 600
+        });
+    });
 }
 
-signatureCanvas.addEventListener("mousemove", (e) => {
-  if (!drawing) return;
-  const pos = getPos(e);
-  drawLineTo(pos.x, pos.y);
-});
-signatureCanvas.addEventListener(
-  "touchmove",
-  (e) => {
-    if (!drawing) return;
-    const pos = getPos(e);
-    drawLineTo(pos.x, pos.y);
-  },
-  { passive: false }
-);
+// ==============================================
+// ENVIAR FORMULARIO
+// ==============================================
+if (formSolicitud) {
+    formSolicitud.addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-document.addEventListener("mouseup", () => {
-  drawing = false;
-});
-signatureCanvas.addEventListener("touchend", () => {
-  drawing = false;
-});
+        if (!tipoSelect.value) {
+            Swal.fire({
+                icon: "warning",
+                title: "Campo requerido",
+                text: "Selecciona un área destino para tu solicitud",
+                confirmButtonColor: "#82b48e"
+            });
+            tipoSelect.focus();
+            return;
+        }
 
-clearSignatureBtn.addEventListener("click", () => {
-  ctx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
-});
+        const descripcion = document.getElementById("descSolicitud").value.trim();
+        if (!descripcion || descripcion.length < 10) {
+            Swal.fire({
+                icon: "warning",
+                title: "Descripción incompleta",
+                text: "La descripción debe tener al menos 10 caracteres",
+                confirmButtonColor: "#82b48e"
+            });
+            return;
+        }
 
-saveSignatureBtn.addEventListener("click", () => {
-  const dataUrl = signatureCanvas.toDataURL("image/png");
-  firmaPreview.src = dataUrl;
-  firmaPreview.classList.remove("d-none");
-  localStorage.setItem("firmaUsuario", dataUrl); //guardar firma
-  signatureModal.hide();
-});
+        const result = await Swal.fire({
+            title: "¿Enviar solicitud?",
+            html: '<p>Se creará una nueva solicitud de mantenimiento correctivo.</p>',
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#82b48e",
+            cancelButtonColor: "#8a8a8a",
+            confirmButtonText: "Sí, enviar",
+            cancelButtonText: "Revisar"
+        });
 
-// === Guardar borrador / Enviar (simulación) ===
-formSolicitud.addEventListener("submit", function (e) {
-  e.preventDefault();
-  const payload = {
-    tipo: tipoSelect.value,
-    folio: folioBadge.textContent,
-    area: document.querySelector("input[placeholder='Área']").value || "", // ajusta si agregas id
-    nombre: document.getElementById("nombreSolicitante").value,
-    fecha: document.querySelector("input[type='date']").value,
-    descripcion: document.querySelector("textarea").value,
-    urgente: document.getElementById("urgente").checked,
-    firma: localStorage.getItem("firmaUsuario") || null,
-  };
+        if (!result.isConfirmed) return;
 
-  // Simulación: incrementar folio
-  const ctr = parseInt(localStorage.getItem("folioCounter") || "2", 10);
-  localStorage.setItem("folioCounter", String(ctr + 1));
-  updateFolio();
+        Swal.fire({
+            title: "Enviando solicitud...",
+            html: "Por favor espera",
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
 
-  // Aviso visual
-  const toastEl = document.createElement("div");
-  toastEl.className = "alert alert-success position-fixed bottom-0 end-0 m-3";
-  toastEl.textContent =
-    "Solicitud enviada (simulación). Folio generado: " + payload.folio;
-  document.body.appendChild(toastEl);
-  setTimeout(() => toastEl.remove(), 3000);
-});
+        const formData = new FormData(this);
+
+        try {
+            const response = await fetch("/usuario/solicitudes", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                Swal.fire({
+                    icon: "success",
+                    title: "¡Solicitud enviada exitosamente!",
+                    html: `
+                        <p>${data.message}</p>
+                        <div class="mt-3 p-3 bg-light rounded">
+                            <strong>Folio asignado:</strong><br>
+                            <span class="badge bg-primary fs-5 mt-2">${data.folio}</span>
+                        </div>
+                    `,
+                    confirmButtonText: "Ver mis solicitudes",
+                    confirmButtonColor: "#3871c1",
+                    showCancelButton: true,
+                    cancelButtonText: "Crear otra solicitud",
+                    cancelButtonColor: "#8a8a8a"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = "/usuario/historial-solicitudes";
+                    } else {
+                        formSolicitud.reset();
+                        tipoSelect.value = "";
+                        folioBadge.innerHTML = '<i class="bi bi-hourglass-split"></i> Pendiente de asignación';
+                        folioBadge.className = "badge bg-secondary";
+                        const imgPreview = document.querySelector(".img-preview");
+                        if (imgPreview) imgPreview.remove();
+                    }
+                });
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Error al enviar",
+                    text: data.message || "No se pudo crear la solicitud",
+                    confirmButtonColor: "#82b48e"
+                });
+            }
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "Error de conexión",
+                text: "No se pudo conectar con el servidor.",
+                confirmButtonColor: "#82b48e"
+            });
+            console.error("Error:", error);
+        }
+    });
+}

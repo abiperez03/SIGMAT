@@ -10,10 +10,8 @@ class Usuario extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // Nombre de la tabla
     protected $table = 'usuarios';
 
-    // Campos asignables
     protected $fillable = [
         'nombre',
         'apellido_paterno',
@@ -24,27 +22,63 @@ class Usuario extends Authenticatable
         'rol_id'
     ];
 
-    // Campos ocultos para arrays/json
     protected $hidden = [
         'password',
-        'remember_token', // para sesiones de Laravel
+        'remember_token',
     ];
 
-    // Cast de atributos
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
 
-    // Relación con roles
+    // Relación con Rol
     public function rol()
     {
-        return $this->belongsTo(Rol::class, 'rol_id'); // Relaciona con tabla roles
+        return $this->belongsTo(Rol::class, 'rol_id');
     }
 
-    // Sobrescribir el nombre del campo para login si quieres usar 'usuario'
-    public function getAuthIdentifierName()
+    // Relación con Cuenta (uno a uno)
+    public function cuenta()
     {
-        return 'usuario';
+        return $this->hasOne(Cuenta::class, 'usuario_id');
+    }
+
+    // Relación con solicitudes
+    public function solicitudes()
+    {
+        return $this->hasMany(Solicitud::class, 'usuario_id');
+    }
+
+    // Verificar si el usuario tiene un permiso específico
+    public function tienePermiso($clave)
+    {
+        return $this->rol && $this->rol->tienePermiso($clave);
+    }
+
+    // Verificar si el usuario tiene alguno de los permisos dados
+    public function tieneAlgunPermiso(array $claves)
+    {
+        if (!$this->rol) return false;
+        
+        foreach ($claves as $clave) {
+            if ($this->tienePermiso($clave)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Verificar si el usuario tiene todos los permisos dados
+    public function tieneTodosPermisos(array $claves)
+    {
+        if (!$this->rol) return false;
+        
+        foreach ($claves as $clave) {
+            if (!$this->tienePermiso($clave)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

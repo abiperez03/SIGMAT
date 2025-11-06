@@ -18,74 +18,91 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/areas/inicio.css') }}">
 
-    <!--ICONO-->
-    <link rel="icon" type="image/png" href="/public/img/LETRA_LOGO.png" />
+    <!-- ICONO -->
+    <link rel="icon" type="image/png" href="{{ asset('img/LETRA_LOGO.png') }}" />
 </head>
 
 <body>
-
 
     <div class="d-flex min-vh-100" id="app-wrapper">
 
         <!-- SIDEBAR -->
         <aside id="sidebar" class="sidebar bg-azul-claro d-flex flex-column align-items-center">
             <div class="sidebar-top w-100 text-center py-3">
-                <!-- image/logo area: ocupa el ancho del menu -->
+                <!-- Logo -->
                 <div class="logo-area w-100 d-flex align-items-center justify-content-center">
-                    <a href="/public/html/areas/inicio.html">
-                        <img src="/public/img/LOGO_SIGMAT.png" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
+                    <a href="{{ route('areas.inicio') }}">
+                        <img src="{{ asset('img/LOGO_SIGMAT.png') }}" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
                     </a>
-
                 </div>
             </div>
 
             <nav class="nav flex-column w-100 px-1 mt-3" id="menu">
-                <a href="/public/html/areas/inicio.html" class="nav-link d-flex align-items-center gap-2 menu-item active" data-name="inicio">
+                <a href="{{ route('areas.inicio') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('areas.inicio') ? 'active' : '' }}"
+                    data-name="inicio">
                     <i class="bi bi-house-door-fill menu-icon"></i>
                     <span class="menu-text">Inicio</span>
                 </a>
 
-                <a href="/public/html/areas/solicitudes.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="mis">
+                <a href="{{ route('areas.solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('areas.solicitudes') ? 'active' : '' }}"
+                    data-name="mis">
                     <i class="bi bi-list-task menu-icon"></i>
                     <span class="menu-text">Solicitudes</span>
                 </a>
-                
-                 <a href="/public/html/areas/agenda_mantenimiento_preventivo.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="mis">
+
+                <a href="{{ route('areas.agenda_mantenimiento_preventivo') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('areas.agenda_mantenimiento_preventivo') ? 'active' : '' }}"
+                    data-name="mis">
                     <i class="bi bi-calendar-fill menu-icon"></i>
                     <span class="menu-text">Agenda <br>mantenimiento <br>preventivo</span>
                 </a>
 
-                <a href="/public/html/areas/reportes.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="pdf">
+                <a href="{{ route('areas.reportes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('areas.reportes') ? 'active' : '' }}"
+                    data-name="pdf">
                     <i class="bi bi-file-earmark-pdf-fill menu-icon"></i>
                     <span class="menu-text">Reportes</span>
                 </a>
 
-                <a href="/public/html/notificaciones.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="noti">
+                <a href="{{ route('notificaciones') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('notificaciones') ? 'active' : '' }}"
+                    data-name="noti">
                     <i class="bi bi-bell-fill menu-icon"></i>
                     <span class="menu-text">Notificaciones</span>
                 </a>
 
                 <div class="sidebar-divider my-2 w-100"></div>
 
-                <a href="/public/html/areas/cuenta.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="cuenta">
+                <a href="{{ route('supervisor.cuenta') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.cuenta') ? 'active' : '' }}"
+                    data-name="cuenta">
                     <i class="bi bi-person-fill menu-icon"></i>
                     <span class="menu-text">Cuenta</span>
                 </a>
 
-                <a href="/public/html/areas/configuracion.html" class="nav-link d-flex align-items-center gap-2 menu-item" data-name="config">
+                <a href="{{ route('supervisor.configuracion') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('supervisor.configuracion') ? 'active' : '' }}"
+                    data-name="config">
                     <i class="bi bi-gear-fill menu-icon"></i>
                     <span class="menu-text">Configuración</span>
                 </a>
 
-                <a href="/public/html/areas/" class="d-flex align-items-center gap-2 nav-link menu-item" data-name="ayuda">
+                <a href="#" class="d-flex align-items-center gap-2 nav-link menu-item" data-name="ayuda">
                     <i class="bi bi-question-circle-fill menu-icon"></i>
                     <span class="menu-text">Ayuda</span>
                 </a>
 
-                <a href="/public/index.html" class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                    class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
                     <i class="bi bi-box-arrow-right menu-icon"></i>
                     <span class="menu-text">Cerrar sesión</span>
                 </a>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
             </nav>
 
         </aside>
@@ -108,15 +125,20 @@
                 <!-- Perfil dentro de la navbar -->
                 <div class="d-flex align-items-center ms-3">
                     <!-- Foto de perfil -->
-                    <a href="/public/html/areas/cuenta.html">
-                        <img src="/public/img/icono-perfil.png" alt="Perfil" class="rounded-circle me-2" width="40"
-                            height="40">
+                    <a href="{{ route('areas.cuenta') }}" class="profile">
+                        @if (Auth::user()->cuenta && Auth::user()->cuenta->foto_perfil_url)
+                            <img src="{{ asset('storage/' . Auth::user()->cuenta->foto_perfil_url) }}" alt="Perfil">
+                        @else
+                            <img src="{{ asset('img/icono-perfil.png') }}" alt="Perfil">
+                        @endif
                     </a>
 
                     <!-- Nombre y rol (solo visible en tablet y desktop) -->
-                    <div class="d-none d-md-block">
-                        <span class="fw-bold text-white">Sergio Caralampio</span><br>
-                        <small class="text-white">Jefe del área de cómputo</small>
+                    <div class="d-none d-md-block ms-2">
+                        <span class="fw-bold text-white d-block">
+                            {{ Auth::user()->nombre }} {{ Auth::user()->apellido_paterno }}
+                        </span>
+                        <small class="text-white d-block">{{ Auth::user()->rol->nombre }}</small>
                     </div>
                 </div>
 
@@ -194,17 +216,18 @@
                                             <button class="btn-custom btn-imprimir" id="btnPrint" title="Imprimir">
                                                 <i class="bi bi-printer-fill"></i> Imprimir
                                             </button>
-                                            <button class="btn-custom btn-compartir" id="btnShare" title="Compartir">
+                                            <button class="btn-custom btn-compartir" id="btnShare"
+                                                title="Compartir">
                                                 <i class="bi bi-share-fill"></i> Compartir
                                             </button>
                                         </div>
                                     </div>
 
                                     <!-- header "pastilla" -->
-                                    <div class="list-header mt-3">
-                                        <div style="width:35%; font-weight:700;">Folio</div>
-                                        <div style="width:40%; font-weight:700;">Fecha</div>
-                                        <div style="width:25%; font-weight:700;">Estatus</div>
+                                    <div class="list-header mt-3" style="display:flex; align-items:center;">
+                                        <div style="width:35%; font-weight:700; padding-left:20px;">Folio</div>
+                                        <div style="width:40%; font-weight:700; text-align:center;">Fecha</div>
+                                        <div style="width:25%; font-weight:700; text-align:center;">Estatus</div>
                                     </div>
 
                                     <!-- tabla simulada -->
@@ -224,17 +247,21 @@
                     </div>
                 </div>
 
-                <!-- Modal detalle (ejemplo) -->
+                <!-- Modal detalle-->
                 <div class="modal fade" id="detalleModal" tabindex="-1" aria-hidden="true">
-                    <div class="modal-dialog modal-md modal-dialog-centered">
+                    <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h5 class="modal-title">Detalle de solicitud</h5>
+                                <h5 class="modal-title">Detalle de Solicitud</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     aria-label="Cerrar"></button>
                             </div>
-                            <div class="modal-body">
-                                <p id="detalleContent">Aquí se mostrará el detalle de la solicitud (ejemplo)</p>
+                            <div class="modal-body" id="detalleContent">
+                                <div class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Cargando...</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -269,12 +296,14 @@
         </div>
     </div>
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <!-- Bootstrap JS y dependencias -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JS -->
+    <!-- Tu JS -->
     <script src="{{ asset('js/areas/inicio.js') }}"></script>
-
 </body>
 
 </html>

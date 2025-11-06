@@ -18,8 +18,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/notificaciones.css') }}">
 
-    <!--ICONO-->
-    <link rel="icon" type="image/png" href="/public/img/LETRA_LOGO.png" />
+      <!-- ICONO -->
+    <link rel="icon" type="image/png" href="{{ asset('img/LETRA_LOGO.png') }}" />
 </head>
 
 <body>

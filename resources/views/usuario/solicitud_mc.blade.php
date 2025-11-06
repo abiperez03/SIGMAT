@@ -18,53 +18,56 @@
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/usuario/solicitud_mc.css') }}">
 
-    <!--ICONO-->
-    <link rel="icon" type="image/png" href="/public/img/LETRA_LOGO.png" />
+    <!-- ICONO -->
+    <link rel="icon" type="image/png" href="{{ asset('img/LETRA_LOGO.png') }}" />
 </head>
 
 <body>
-
 
     <div class="d-flex min-vh-100" id="app-wrapper">
 
         <!-- SIDEBAR -->
         <aside id="sidebar" class="sidebar bg-azul-claro d-flex flex-column align-items-center">
             <div class="sidebar-top w-100 text-center py-3">
-                <!-- image/logo area: ocupa el ancho del menu -->
+                <!-- Logo -->
                 <div class="logo-area w-100 d-flex align-items-center justify-content-center">
-                    <a href="/public/html/usuario/inicio.html">
-                        <img src="/public/img/LOGO_SIGMAT.png" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
+                    <a href="{{ route('usuario.inicio') }}">
+                        <img src="{{ asset('img/LOGO_SIGMAT.png') }}" alt="Logo SIGMAT" class="img-fluid sidebar-logo">
                     </a>
-
                 </div>
             </div>
 
             <nav class="nav flex-column w-100 px-1 mt-3" id="menu">
-                <a href="/public/html/usuario/inicio.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('usuario.inicio') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.inicio') ? 'active' : '' }}"
                     data-name="inicio">
                     <i class="bi bi-house-door-fill menu-icon"></i>
                     <span class="menu-text">Inicio</span>
                 </a>
 
-                <a href="/public/html/usuario/generar_solicitudes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item active" data-name="nueva">
+                <a href="{{ route('usuario.generar_solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.generar_solicitudes') ? 'active' : '' }}"
+                    data-name="nueva">
                     <i class="bi bi-plus-square menu-icon"></i>
                     <span class="menu-text">Nueva solicitud</span>
                 </a>
 
-                <a href="/public/html/usuario/historial_solicitudes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="mis">
+                <a href="{{ route('usuario.historial_solicitudes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.historial_solicitudes') ? 'active' : '' }}"
+                    data-name="mis">
                     <i class="bi bi-list-task menu-icon"></i>
                     <span class="menu-text">Mis solicitudes</span>
                 </a>
 
-                <a href="/public/html/usuario/descargar_comprobantes.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="pdf">
+                <a href="{{ route('usuario.descargar_comprobantes') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.descargar_comprobantes') ? 'active' : '' }}"
+                    data-name="pdf">
                     <i class="bi bi-file-earmark-pdf-fill menu-icon"></i>
-                    <span class="menu-text">Descargar <br>comprobantes</span>
+                    <span class="menu-text">Descargar comprobantes</span>
                 </a>
 
-                <a href="/public/html/notificaciones.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('notificaciones') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('notificaciones') ? 'active' : '' }}"
                     data-name="noti">
                     <i class="bi bi-bell-fill menu-icon"></i>
                     <span class="menu-text">Notificaciones</span>
@@ -72,14 +75,16 @@
 
                 <div class="sidebar-divider my-2 w-100"></div>
 
-                <a href="/public/html/usuario/cuenta.html" class="nav-link d-flex align-items-center gap-2 menu-item"
+                <a href="{{ route('usuario.cuenta') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.cuenta') ? 'active' : '' }}"
                     data-name="cuenta">
                     <i class="bi bi-person-fill menu-icon"></i>
                     <span class="menu-text">Cuenta</span>
                 </a>
 
-                <a href="/public/html/usuario/configuracion.html"
-                    class="nav-link d-flex align-items-center gap-2 menu-item" data-name="config">
+                <a href="{{ route('usuario.configuracion') }}"
+                    class="nav-link d-flex align-items-center gap-2 menu-item {{ request()->routeIs('usuario.configuracion') ? 'active' : '' }}"
+                    data-name="config">
                     <i class="bi bi-gear-fill menu-icon"></i>
                     <span class="menu-text">Configuración</span>
                 </a>
@@ -89,11 +94,15 @@
                     <span class="menu-text">Ayuda</span>
                 </a>
 
-                <a href="/public/index.html" class="d-flex align-items-center gap-2 nav-link menu-item"
-                    data-name="cerrar">
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                    class="d-flex align-items-center gap-2 nav-link menu-item" data-name="cerrar">
                     <i class="bi bi-box-arrow-right menu-icon"></i>
                     <span class="menu-text">Cerrar sesión</span>
                 </a>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
             </nav>
 
         </aside>
@@ -113,150 +122,216 @@
                     <h1 class="welcome-title mb-0">Bienvenido</h1>
                 </div>
 
-
-
                 <!-- Perfil dentro de la navbar -->
                 <div class="d-flex align-items-center ms-3">
                     <!-- Foto de perfil -->
-                    <a href="/public/html/usuario/cuenta.html">
-                        <img src="/public/img/icono-perfil.png" alt="Perfil" class="rounded-circle me-2" width="40"
-                            height="40">
+                    <a href="{{ route('usuario.cuenta') }}" class="profile">
+                        @if (Auth::user()->cuenta && Auth::user()->cuenta->foto_perfil_url)
+                            <img src="{{ asset('storage/' . Auth::user()->cuenta->foto_perfil_url) }}" alt="Perfil">
+                        @else
+                            <img src="{{ asset('img/icono-perfil.png') }}" alt="Perfil">
+                        @endif
                     </a>
 
-
                     <!-- Nombre y rol (solo visible en tablet y desktop) -->
-                    <div class="d-none d-md-block">
-                        <span class="fw-bold text-white">Yire Díaz</span><br>
-                        <small class="text-white">Solicitante</small>
+                    <div class="d-none d-md-block ms-2">
+                        <span class="fw-bold text-white d-block">
+                            {{ Auth::user()->nombre }} {{ Auth::user()->apellido_paterno }}
+                        </span>
+                        <small class="text-white d-block">{{ Auth::user()->rol->nombre }}</small>
                     </div>
                 </div>
 
-
             </header>
+
             <!--TERMINA CODIGO PARA MENU----------------------------------------------------------------------------->
 
             <!-- CONTENT -->
-            <main class="app-content p-4 overflow-auto">
-                <!--  ENCABEZADO DE PLANTILLA -->
-                <div class="template-placeholder mb-3" id="template-header">
-                    <p class="text-center text-muted">
-                        [ Encabezado de plantilla — se cargará automáticamente ]
-                    </p>
-                </div>
+            <main class="app-content p-4 overflow-auto" style="background-color: #f8f9fa;">
 
-                <div>
-                    <h3 class="text-center fw-bold text-azul mb-4">HISTORIAL DE SOLICITUDES</h3>
-                </div>
-                <!--  FORMULARIO -->
+                <!-- ENCABEZADO DE PLANTILLA (FUERA DEL FORMULARIO) -->
+                @if ($encabezado)
+                    <div class="mb-3">
+                        {!! $encabezado !!}
+                    </div>
+                @endif
+
+                <!-- FORMULARIO CON TÍTULO DENTRO -->
                 <div class="card shadow-sm border-0">
-                    <div class="card-body">
-                        <form id="formSolicitud">
+                    <div class="card-body p-4">
 
+                        <!-- TÍTULO DENTRO DEL FORMULARIO -->
+                        <h3 class="text-center fw-bold mb-4" style="color: #3871c1;">
+                            SOLICITUD DE MANTENIMIENTO CORRECTIVO
+                        </h3>
+
+                        <form id="formSolicitud" enctype="multipart/form-data">
+                            @csrf
+
+                            <!-- Tipo de solicitud / Área destino -->
                             <div class="mb-3">
-                                <label class="form-label">Tipo de solicitud</label>
-                                <select class="form-select" id="selectTipo">
-                                    <option selected>Mantenimiento</option>
-                                    <option>Centro de cómputo</option>
-                                    <option>Recursos y Materiales</option>
+                                <label class="form-label fw-bold">Tipo de solicitud / Área destino</label>
+                                <select class="form-select" id="selectTipo" name="area_destino_id" required>
+                                    <option value="">Selecciona un área</option>
+                                    @foreach ($areas as $area)
+                                        <option value="{{ $area->id }}" data-nombre="{{ $area->nombre }}">
+                                            {{ $area->nombre }}</option>
+                                    @endforeach
                                 </select>
                             </div>
 
                             <!-- Folio -->
                             <div class="mb-3">
-                                <label class="form-label">Folio</label><br />
-                                <span class="badge" id="folioBadge">---</span>
+                                <label class="form-label fw-bold">Folio</label><br />
+                                <span class="badge bg-secondary" id="folioBadge"
+                                    style="font-size: 1rem; padding: 8px 12px;">
+                                    <i class="bi bi-hourglass-split"></i> Pendiente de asignación
+                                </span>
                             </div>
 
-
-
+                            <!-- Área Solicitante -->
                             <div class="mb-3">
-                                <label class="form-label">Área Solicitante</label>
-                                <input type="text" class="form-control" id="areaSolicitante" />
+                                <label class="form-label fw-bold">Área/Departamento Solicitante</label>
+                                <input type="text" class="form-control" id="areaSolicitante"
+                                    name="area_solicitante" placeholder="Ej: Coordinación de Sistemas" required />
                             </div>
 
-                            <!-- Dentro del formulario -->
+                            <!-- Nombre del Solicitante -->
                             <div class="mb-3">
-                                <label class="form-label">Nombre y Firma del Solicitante</label>
-                                <div class="d-flex gap-2">
-                                    <input type="text" id="nombreSolicitante" class="form-control"
-                                        placeholder="Tu nombre" />
-                                    <button type="button" class="btn btn-outline" id="btn-firma">
-                                        <i class="bi bi-pencil" style="color: var(--blanco);"></i> Firmar
-                                    </button>
-                                </div>
-                                <img id="firmaPreview" class="mt-2 d-none border rounded" style="max-height: 120px"
-                                    alt="Firma" />
+                                <label class="form-label fw-bold">Nombre del Solicitante</label>
+                                <input type="text" class="form-control" id="nombreSolicitante"
+                                    value="{{ $usuario->nombre }} {{ $usuario->apellido_paterno }} {{ $usuario->apellido_materno }}"
+                                    readonly />
                             </div>
 
-                            <!-- Modal para dibujar la firma -->
-                            <div class="modal fade" id="signatureModal" tabindex="-1" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-centered modal-lg">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title">Dibujar firma</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                aria-label="Cerrar"></button>
-                                        </div>
-                                        <div class="modal-body text-center">
-                                            <canvas id="signatureCanvas" class="border w-100"
-                                                style="height: 200px"></canvas>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" id="clearSignatureBtn">
-                                                Limpiar
-                                            </button>
-                                            <button type="button" class="btn btn-success" id="saveSignatureBtn">
-                                                Guardar firma
-                                            </button>
-                                        </div>
+
+                            <!-- Firma -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Firma del Solicitante (Opcional)</label>
+
+                                <div class="alert alert-info d-flex align-items-start" role="alert">
+                                    <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+                                    <div>
+                                        <strong>Tipos de firma aceptados:</strong>
+                                        <ul class="mb-0 mt-2">
+                                            <li><strong>Firma Digital:</strong> Sube tu firma escaneada en tu perfil
+                                            </li>
+                                            <li><strong>Firma Autógrafa:</strong> Firma física en el documento impreso
+                                            </li>
+                                        </ul>
                                     </div>
                                 </div>
+
+                                @if ($usuario->cuenta && $usuario->cuenta->firma_url)
+                                    <!-- SI TIENE FIRMA DIGITAL GUARDADA -->
+                                    <div class="d-flex gap-2 align-items-center mb-2">
+                                        <button type="button" class="btn btn-outline-primary" id="btn-ver-firma">
+                                            <i class="bi bi-eye"></i> Ver mi firma digital
+                                        </button>
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle"></i> Firma digital registrada
+                                        </span>
+                                    </div>
+                                    <img id="firmaPreview"
+                                        src="{{ asset('storage/' . $usuario->cuenta->firma_url) }}"
+                                        class="mt-2 border rounded" style="max-height: 120px; display: block;"
+                                        alt="Firma" />
+                                    <input type="hidden" name="firma" id="firmaInput"
+                                        value="{{ $usuario->cuenta->firma_url }}" />
+                                    <small class="text-muted d-block mt-2">
+                                        <i class="bi bi-lightbulb"></i> Tu firma digital se incluirá automáticamente en
+                                        la solicitud
+                                    </small>
+                                @else
+                                    <!-- NO TIENE FIRMA DIGITAL -->
+                                    <div class="alert alert-warning d-flex align-items-center" role="alert">
+                                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                        <div>
+                                            No tienes firma digital registrada. Puedes:
+                                            <ul class="mb-0 mt-2">
+                                                <li><a href="{{ route('usuario.cuenta') }}"
+                                                        class="alert-link">Registrar tu firma digital en tu perfil</a>
+                                                </li>
+                                                <li>O firmar de forma autógrafa cuando imprimas el documento</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="firma" id="firmaInput" value="" />
+                                @endif
                             </div>
 
+                            <!-- Fecha -->
                             <div class="mb-3">
-                                <label class="form-label">Fecha de Elaboración</label>
-                                <input type="date" class="form-control" id="fechaElab" />
+                                <label class="form-label fw-bold">Fecha de Elaboración</label>
+                                <input type="date" class="form-control" id="fechaElab" name="fecha_elaboracion"
+                                    value="{{ date('Y-m-d') }}" required />
                             </div>
 
+                            <!-- Descripción -->
                             <div class="mb-3">
-                                <label class="form-label">Descripción del servicio solicitado o falla a reparar</label>
-                                <textarea class="form-control" rows="3" id="descSolicitud"></textarea>
+                                <label class="form-label fw-bold">Descripción del servicio solicitado o falla a
+                                    reparar</label>
+                                <textarea class="form-control" rows="3" id="descSolicitud" name="descripcion"
+                                    placeholder="Describe detalladamente el problema o servicio que necesitas" required></textarea>
                             </div>
 
+                            <input type="hidden" name="tipo_solicitud" id="tipoSolicitudHidden" />
+
+                            <!-- Imagen -->
                             <div class="mb-3">
-                                <label class="form-label">Añadir imagen</label><br />
-                                <input type="file" class="form-control" id="inputImagen" />
+                                <label class="form-label fw-bold">Añadir imagen (opcional)</label>
+                                <input type="file" class="form-control" id="inputImagen" name="imagen"
+                                    accept="image/*" />
+                                <small class="text-muted">Formatos permitidos: JPG, PNG. Máximo 2MB.</small>
                             </div>
 
+                            <!-- Urgente -->
                             <div class="form-check mb-3">
-                                <input type="checkbox" class="form-check-input" id="urgente" />
-                                <label class="form-check-label text-danger" for="urgente">(Selecciona esta opción si
+                                <input type="checkbox" class="form-check-input" id="urgente" name="es_urgente"
+                                    value="1" />
+                                <label class="form-check-label text-danger" for="urgente">
+                                    <strong>URGENTE:</strong> Seleccione esta opción si
                                     necesitas que tu solicitud se atienda con prioridad por motivo de un evento escolar
-                                    o institucional importante.)</label>
+                                    o institucional importante.
+                                </label>
                             </div>
 
-                            <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
-                                <button type="submit" class="btn btn" id="btn-enviar">
+                            <!-- Botón Enviar -->
+                            <div class="d-flex justify-content-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg" id="btn-enviar">
                                     <i class="bi bi-send"></i> Enviar solicitud
                                 </button>
                             </div>
-
+                            <div class="text-center mt-2">
+                                <small class="text-muted">
+                                    @if ($usuario->cuenta && $usuario->cuenta->firma_url)
+                                        <i class="bi bi-check-circle text-success"></i> Se incluirá tu firma digital
+                                    @else
+                                        <i class="bi bi-info-circle"></i> Recuerda firmar de forma autógrafa al
+                                        imprimir
+                                    @endif
+                                </small>
+                            </div>
                         </form>
                     </div>
                 </div>
 
-                <!-- 🔹 ESPACIO PARA PIE DE PÁGINA DE PLANTILLA -->
-                <div class="template-placeholder mt-3" id="template-footer">
-                    <p class="text-center text-muted">
-                        [ Pie de página de plantilla — se cargará automáticamente ]
-                    </p>
-                </div>
+                <!-- PIE DE PÁGINA (FUERA DEL FORMULARIO) -->
+                @if ($pieDepagina)
+                    <div class="mt-3">
+                        {!! $pieDepagina !!}
+                    </div>
+                @endif
             </main>
-
-
-            <!--EMPIEZA CODIGO PARA MENU----------------------------------------------------------------------------->
         </div>
     </div>
+
+
+
+
+
+
+    <!--EMPIEZA CODIGO PARA MENU----------------------------------------------------------------------------->
 
     <!-- Modal para mostrar búsqueda -->
     <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
@@ -280,6 +355,14 @@
             </div>
         </div>
     </div>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        const tieneFirma = {{ $usuario->cuenta && $usuario->cuenta->firma_url ? 'true' : 'false' }};
+        const csrfToken = '{{ csrf_token() }}';
+    </script>
 
     <!-- Bootstrap JS y dependencias -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

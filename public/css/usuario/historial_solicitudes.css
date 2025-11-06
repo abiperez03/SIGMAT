@@ -288,93 +288,58 @@ main.app-content {
 
 
 /* PROFILE */
-.profile img {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  /* aseguras círculo */
+.profile {
+  display: inline-block;
+  position: relative;
 }
 
-.profile-text {
-  margin-left: 4px;
-  white-space: nowrap;
-  /* evita que salte de línea */
+.profile img {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  min-height: 40px;
+  object-fit: cover !important;
+  object-position: center;
+  border: none;
+  border-radius: 50% !important;
+  display: block;
+}
+
+.profile img:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
 }
 
 /*TERMINA CODIGO PARA MENU--------------------------------------------*/
 
 /* CONTENT AREA */
 
-/* Títulos */
+
+.titulo-principal {
+  color: var(--letras-azul);
+  font-size: 28px;
+  font-weight: 700;
+}
+
 .text-azul {
-    color: var(--letras-azul);
-}
-
-/* Tabla */
-.tabla-solicitudes {
-  border-collapse: separate; /* Asegura que se respeten radios */
-  border-spacing: 0;         /* Quita espacios entre celdas */
-  text-align: center;
-}
-
-.tabla-solicitudes thead tr {
-  background-color: var(--verde);
-  color: var(--blanco);
-  border-radius: 12px;   /* Bordes redondeados */
-  overflow: hidden;      /* Recorta esquinas cuadradas de celdas */
-}
-
-.tabla-solicitudes td {
-  vertical-align: middle;
-}
-
-/* Quita bordes internos y da color solo al encabezado */
-.tabla-solicitudes thead th {
-  border: none;
-  background-color: var(--verde);
-  color: var(--blanco);
-  text-align: center;
-  padding: 12px;
-}
-
-/* Bordes redondeados SOLO en las esquinas */
-.tabla-solicitudes thead th:first-child {
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
-}
-
-.tabla-solicitudes thead th:last-child {
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
-}
-
-/* Botones */
-.btn-accion {
-    background-color: var(--azul-oscuro);
-    color: var(--blanco);
-    border-radius: 20px;
-    padding: 5px 15px;
-    font-weight: 500;
-    margin: 2px;
-    transition: transform 0.2s ease, background 0.3s ease;
-}
-
-.btn-accion:hover {
-    background-color: var(--celeste-boton);
-    transform: scale(1.05);
+  color: var(--letras-azul);
 }
 
 /* Buscador */
+.buscador {
+  max-width: 300px;
+}
+
 .buscador input {
   background-color: var(--verde);
   color: var(--blanco);
+  border: none;
+  border-radius: 20px;
 }
 
 .buscador input::placeholder {
   color: var(--blanco);
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 .buscador input:focus {
@@ -385,88 +350,260 @@ main.app-content {
 }
 
 .buscador span {
-    background-color: var(--verde);
-    color: var(--blanco);
-    border: none;
-}
-
-.buscador {
-  max-width: 250px;
-}
-
-/* Input de búsqueda */
-.input-group .form-control {
-  border-radius: 20px 4px 4px 20px;
+  background-color: var(--verde);
+  color: var(--blanco);
   border: none;
-  box-shadow: none;
+  border-radius: 20px;
 }
 
-/* Botón del buscador */
-.input-group .btn {
+.buscador .input-group-text {
+  border-radius: 20px 0 0 20px;
+}
+
+.buscador .form-control {
   border-radius: 0 20px 20px 0;
-  border: none;
 }
 
-/* Celda de acciones */
-.tabla-solicitudes td.acciones {
+/* Tabla */
+.tabla-solicitudes {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(3, 54, 83, 0.1);
+}
+
+.tabla-solicitudes thead {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.tabla-solicitudes th {
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 600;
+  border: none;
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.tabla-solicitudes thead th:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.tabla-solicitudes thead th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.tabla-solicitudes td {
+  padding: 16px 12px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--celeste);
+}
+
+.tabla-solicitudes tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-solicitudes tbody tr:hover {
+  background: rgba(229, 237, 249, 0.3);
+  transition: background 0.2s;
+}
+
+/* Badges de estado */
+.badge-estado {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge-estado.pendiente {
+  color: var(--letras-azul);
+  background: rgba(56, 113, 193, 0.1);
+  border: 1px solid rgba(56, 113, 193, 0.2);
+}
+
+.badge-estado.en-proceso {
+  color: var(--letras-azul);
+  background: rgba(56, 113, 193, 0.1);
+  border: 1px solid rgba(56, 113, 193, 0.2);
+}
+
+.badge-estado.completado {
+  color: var(--verde);
+  background: rgba(130, 180, 142, 0.1);
+  border: 1px solid rgba(130, 180, 142, 0.2);
+}
+
+/* Botones de acciones */
+.acciones {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
 
+.btn-ver, .btn-firmar {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.btn-ver {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+.btn-ver:hover {
+  background: var(--verde);
+  transform: translateY(-2px);
+}
+
+.btn-firmar {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.btn-firmar:hover {
+  background: #6fa17c;
+  transform: translateY(-2px);
+}
+
+.btn-accion {
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+  border-radius: 20px;
+  padding: 5px 15px;
+  font-weight: 500;
+  margin: 2px;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.btn-accion:hover {
+  background-color: var(--celeste-boton);
+  transform: scale(1.05);
+}
+
 /* Modal */
+.modal-content {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 10px 40px rgba(3, 54, 83, 0.15);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--verde) 0%, #6fa17c 100%);
+  color: var(--blanco);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 24px;
+  border-bottom: none;
+}
+
 .modal-header.bg-azul {
-    background-color: var(--azul-oscuro);
+  background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--celeste-boton) 100%);
+}
+
+.modal-title {
+  font-weight: 700;
+  color: var(--blanco);
+  font-size: 20px;
+}
+
+.modal-header .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 24px;
+  color: var(--azul-oscuro);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.detalle-item {
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 3px solid var(--verde);
+  margin-bottom: 12px;
+}
+
+.detalle-item strong {
+  color: var(--azul-oscuro);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.detalle-item p {
+  color: var(--gris-letras);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.detalle-item img {
+  max-width: 400px;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--celeste);
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(3, 54, 83, 0.1);
 }
 
 .btn-icon-editar {
-    background: transparent;
-    border: 2px solid var(--linea-claro);
-    color: var(--azul-oscuro);
+  background: transparent;
+  border: 2px solid var(--linea-claro);
+  color: var(--azul-oscuro);
 }
 
 .btn-guardar {
-    background-color: var(--azul-oscuro);
-    color: var(--blanco);
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
 }
 
 .btn-ghost {
-    background: transparent;
-    border: none;
-    color: var(--blanco);
+  background: transparent;
+  border: none;
+  color: var(--blanco);
 }
 
 .btn-pdf {
-    background: var(--pdf-btn);
-    color: var(--blanco);
-}
-
-/* Diseño tipo tabla normal en pantallas grandes */
-.tabla-solicitudes {
-  border-collapse: collapse;
-  width: 100%;
+  background: var(--celeste-boton);
+  color: var(--blanco);
 }
 
 /* ----------- VISTA EN CELULARES ----------- */
 @media (max-width: 767px) {
-  /* Ocultar el encabezado de la tabla */
   .tabla-solicitudes thead {
     display: none;
   }
 
-  /* Cada fila se convierte en tarjeta */
   .tabla-solicitudes tr {
     display: block;
     margin-bottom: 1rem;
     border: 1px solid var(--linea-claro);
     border-radius: 12px;
     padding: 10px;
-    background: #fff; /* Fondo blanco o el que uses */
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background: var(--blanco);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   }
 
-  /* Cada celda en formato “label: valor” */
   .tabla-solicitudes td {
     display: flex;
     justify-content: space-between;
@@ -476,19 +613,16 @@ main.app-content {
     border-bottom: 1px solid #eee;
   }
 
-  /* Quitar línea en la última celda */
   .tabla-solicitudes td:last-child {
     border-bottom: none;
   }
 
-  /* Mostrar el nombre de la columna como etiqueta */
   .tabla-solicitudes td::before {
-    content: attr(data-label); /* 👈 Se toma del atributo data-label */
+    content: attr(data-label);
     font-weight: bold;
     color: var(--azul-oscuro);
   }
 
-  /* Botones de acciones centrados */
   .tabla-solicitudes td.acciones {
     justify-content: center;
     gap: 6px;
@@ -496,6 +630,44 @@ main.app-content {
   }
 }
 
+/* Estilos para SweetAlert de firma */
+.swal-firma-popup {
+    border-radius: 16px;
+}
+
+.swal-firma-popup .swal2-title {
+    color: var(--azul-oscuro);
+    font-weight: 700;
+}
+
+.swal-firma-popup .swal2-html-container {
+    color: var(--gris-letras);
+}
+
+.firma-preview {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.swal2-styled.swal2-confirm {
+    background-color: var(--azul-oscuro) !important;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-weight: 600;
+}
+
+.swal2-styled.swal2-confirm:hover {
+    background-color: var(--verde) !important;
+    transform: scale(1.05);
+}
+
+.swal2-styled.swal2-cancel {
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-weight: 600;
+}
 
 /*EMPIEZA CODIGO PARA MENU--------------------------------------------*/
 

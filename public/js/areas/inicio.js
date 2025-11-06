@@ -113,227 +113,327 @@ if (searchInput) {
 
 //TERMINA CODIGO PARA MENU----------------------------------------------------------------------------------------------
 
-//CONTENIDO
+// ======================
+// Variables globales
+// ======================
+let mostrarCantidad = 10;
+let offset = 0;
+let ordenActual = 'reciente';
+let hayMasSolicitudes = true;
 
 // ======================
-// Datos simulados (JSON)
+// Crear gráfica de dona
 // ======================
-const solicitudesSimuladas = [
-  { folio: "F02AC", fecha: "Hoy", sub: "Hace 2m", estatus: "Pendiente" },
-  { folio: "F02AC", fecha: "Hoy", sub: "Hace 5m", estatus: "Pendiente" },
-  { folio: "F02AC", fecha: "Hoy", sub: "Hace 1h", estatus: "Pendiente" },
-  { folio: "F02AC", fecha: "Hoy", sub: "Hace 2h", estatus: "En proceso" },
-  { folio: "F02AC", fecha: "Ayer", sub: "09:00 AM", estatus: "En proceso" },
-  { folio: "F02AC", fecha: "Ayer", sub: "08:00 AM", estatus: "En proceso" },
-  {
-    folio: "F02AC",
-    fecha: "2025-01-05",
-    sub: "12:13 PM",
-    estatus: "Completado",
-  },
-  {
-    folio: "F02AC",
-    fecha: "2025-01-01",
-    sub: "03:00 PM",
-    estatus: "Pendiente",
-  },
-  {
-    folio: "F02AC",
-    fecha: "2024-12-28",
-    sub: "10:10 AM",
-    estatus: "Completado",
-  },
-  {
-    folio: "F02AC",
-    fecha: "2024-12-20",
-    sub: "11:30 AM",
-    estatus: "Pendiente",
-  },
-];
+function crearGraficaDona(pendiente, enProceso, atendida) {
+    const donutElement = document.querySelector('.donut');
+    if (!donutElement) return;
 
-// ======================
-// Paginación visual
-// ======================
-let mostrarCantidad = 6;
+    const total = pendiente + enProceso + atendida;
+    if (total === 0) {
+        donutElement.style.background = '#e0e0e0';
+        return;
+    }
 
-function crearFila(item) {
-  const container = document.createElement("div");
-  container.className = "row-item";
-  container.innerHTML = `
-        <div class="left" style="width:75%;">
-          <div style="min-width:110px;">
-            <div class="folio">${item.folio}</div>
-            <div class="fecha">${item.sub}</div>
-          </div>
-          <div style="flex:1">
-            <div style="font-weight:600; color:var(--gris-letras);">${
-              item.fecha
-            }</div>
-            <div style="font-size:13px; color:var(--gris-letras);">Área: Cómputo</div>
-          </div>
-        </div>
-        <div style="width:23%; text-align:right;">
-          <div class="estatus ${
-            item.estatus === "En proceso"
-              ? "en-proceso"
-              : item.estatus === "Completado"
-              ? "completado"
-              : "pendiente"
-          }">${item.estatus}</div>
-          <div style="margin-top:8px;">
-            <button class="btn btn-sm" style="background:transparent; color:var(--letras-azul); border:none;" onclick="verDetalle('${
-              item.folio
-            }')">Ver</button>
-          </div>
-        </div>
-      `;
-  return container;
+    const pendienteDeg = (pendiente / total) * 360;
+    const enProcesoDeg = (enProceso / total) * 360;
+
+    const colorPendiente = '#6fa578';
+    const colorEnProceso = '#bfe0d1';
+    const colorAtendida = '#b0ddea';
+
+    let gradiente = `conic-gradient(
+        ${colorPendiente} 0deg ${pendienteDeg}deg,
+        ${colorEnProceso} ${pendienteDeg}deg ${pendienteDeg + enProcesoDeg}deg,
+        ${colorAtendida} ${pendienteDeg + enProcesoDeg}deg 360deg
+    )`;
+
+    donutElement.style.background = gradiente;
 }
 
-function renderLista() {
-  const body = document.getElementById("listBody");
-  body.innerHTML = "";
-  const items = solicitudesSimuladas.slice(0, mostrarCantidad);
-  items.forEach((it) => body.appendChild(crearFila(it)));
+// ======================
+// Cargar estadísticas
+// ======================
+async function cargarEstadisticas() {
+    try {
+        const response = await fetch('/areas/estadisticas');
+        const data = await response.json();
 
-  const btn = document.getElementById("mostrarMasBtn");
-  if (mostrarCantidad >= solicitudesSimuladas.length) {
-    btn.innerHTML = "No hay más solicitudes";
-    btn.style.cursor = "default";
-    btn.style.opacity = ".7";
-  } else {
-    btn.innerHTML =
-      'Mostrar más solicitudes <i class="bi bi-chevron-down"></i>';
-    btn.style.cursor = "pointer";
-    btn.style.opacity = "1";
-  }
+        document.querySelector('.numero').textContent = data.total;
+
+        crearGraficaDona(data.mantenimiento, data.computo, data.recursos);
+
+        const donutWrapDiv = document.querySelectorAll('.donut-wrap > div')[1];
+        if (donutWrapDiv) {
+            donutWrapDiv.innerHTML = `
+                <div style="font-weight:900; font-size:22px; color:var(--azul-oscuro);">
+                    Actividad reciente
+                </div>
+                <div style="font-size:16px; color:var(--gris-letras); margin-top:8px;">
+                    <div style="margin:6px 0;"><span style="display:inline-block;width:10px;height:10px;background:#6fa578;border-radius:50%;margin-right:8px;"></span>${data.porcentajes.mantenimiento}% Pendiente</div>
+                    <div style="margin:6px 0;"><span style="display:inline-block;width:10px;height:10px;background:#bfe0d1;border-radius:50%;margin-right:8px;"></span>${data.porcentajes.computo}% En proceso</div>
+                    <div style="margin:6px 0;"><span style="display:inline-block;width:10px;height:10px;background:#b0ddea;border-radius:50%;margin-right:8px;"></span>${data.porcentajes.recursos}% Atendidas</div>
+                </div>
+            `;
+        }
+
+    } catch (error) {
+        console.error('Error al cargar estadísticas:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'No se pudieron cargar las estadísticas',
+            confirmButtonColor: '#82b48e'
+        });
+    }
+}
+
+// ======================
+// Cargar solicitudes
+// ======================
+async function cargarSolicitudes(reset = false) {
+    if (reset) {
+        offset = 0;
+        hayMasSolicitudes = true;
+    }
+
+    try {
+        const response = await fetch(`/areas/solicitudes/listar?orden=${ordenActual}&limite=${mostrarCantidad}&offset=${offset}`);
+        const data = await response.json();
+
+        const body = document.getElementById('listBody');
+        
+        if (reset) {
+            body.innerHTML = '';
+        }
+
+        if (data.solicitudes.length === 0 && reset) {
+            body.innerHTML = '<div class="text-center py-5"><i class="bi bi-inbox" style="font-size:48px;color:#999;"></i><p class="mt-3">No hay solicitudes</p></div>';
+            return;
+        }
+
+        data.solicitudes.forEach(solicitud => {
+            body.appendChild(crearFila(solicitud));
+        });
+
+        hayMasSolicitudes = data.hayMas;
+        offset += data.solicitudes.length;
+
+        actualizarBotonMostrarMas();
+
+    } catch (error) {
+        console.error('Error al cargar solicitudes:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'No se pudieron cargar las solicitudes',
+            confirmButtonColor: '#82b48e'
+        });
+    }
+}
+
+// ======================
+// Crear fila de solicitud
+// ======================
+function crearFila(solicitud) {
+    const container = document.createElement('div');
+    container.className = 'row-item';
+    
+    const iconoUrgente = solicitud.es_urgente ? '<i class="bi bi-exclamation-circle-fill me-2 text-danger"></i>' : '';
+    
+    container.innerHTML = `
+        <div style="display:flex; align-items:center; width:100%;">
+            <div style="width:35%; padding-left:20px;">
+                ${iconoUrgente}<span class="folio">${solicitud.folio}</span>
+                <div class="fecha">${solicitud.fecha}</div>
+            </div>
+            <div style="width:40%; text-align:center;">
+                <div style="font-weight:600; color:#033653; font-size:15px;">${solicitud.fecha_completa}</div>
+                <div style="font-size:13px; color:#8a8a8a; margin-top:2px;">Área: ${solicitud.area}</div>
+            </div>
+            <div style="width:25%; text-align:center; display:flex; flex-direction:column; align-items:center;">
+                <div class="estatus ${solicitud.estado_clase}">${solicitud.estado}</div>
+                <button class="btn btn-sm mt-2" style="background:transparent; color:#3871c1; border:none; font-weight:600; cursor:pointer;" onclick="verDetalle(${solicitud.id})">Ver</button>
+            </div>
+        </div>
+    `;
+    return container;
+}
+
+// ======================
+// Actualizar botón mostrar más
+// ======================
+function actualizarBotonMostrarMas() {
+    const btn = document.getElementById('mostrarMasBtn');
+    if (!btn) return;
+    
+    if (!hayMasSolicitudes) {
+        btn.innerHTML = 'No hay más solicitudes';
+        btn.style.cursor = 'default';
+        btn.style.opacity = '.7';
+    } else {
+        btn.innerHTML = 'Mostrar más solicitudes <i class="bi bi-chevron-down"></i>';
+        btn.style.cursor = 'pointer';
+        btn.style.opacity = '1';
+    }
+}
+
+// ======================
+// Ver detalle con diseño mejorado
+// ======================
+async function verDetalle(id) {
+    const modal = new bootstrap.Modal(document.getElementById('detalleModal'));
+    const detalleContent = document.getElementById('detalleContent');
+
+    detalleContent.innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    `;
+    modal.show();
+
+    try {
+        const response = await fetch(`/areas/solicitudes/${id}/detalle`);
+        const solicitud = await response.json();
+
+        const urgente = solicitud.es_urgente ? '<span class="badge bg-danger ms-2">URGENTE</span>' : '';
+        
+        let imagenHTML = '';
+        if (solicitud.imagen) {
+            imagenHTML = `
+                <div class="detalle-item">
+                    <strong>Imagen:</strong><br>
+                    <img src="${solicitud.imagen}" class="img-fluid" alt="Evidencia">
+                </div>
+            `;
+        }
+
+        detalleContent.innerHTML = `
+            <div class="detalle-item">
+                <strong>Folio:</strong>
+                <p>${solicitud.folio} ${urgente}</p>
+            </div>
+            <div class="detalle-item">
+                <strong>Usuario:</strong>
+                <p>${solicitud.usuario}</p>
+            </div>
+            <div class="detalle-item">
+                <strong>Área:</strong>
+                <p>${solicitud.area}</p>
+            </div>
+            <div class="detalle-item">
+                <strong>Tipo:</strong>
+                <p>${solicitud.tipo_solicitud || 'N/A'}</p>
+            </div>
+            <div class="detalle-item">
+                <strong>Estado:</strong>
+                <p><span class="estatus ${getEstadoClase(solicitud.estado)}">${solicitud.estado}</span></p>
+            </div>
+            <div class="detalle-item">
+                <strong>Fecha elaboración:</strong>
+                <p>${solicitud.fecha_elaboracion}</p>
+            </div>
+            <div class="detalle-item">
+                <strong>Fecha creación:</strong>
+                <p>${solicitud.fecha_creacion}</p>
+            </div>
+            <div class="detalle-item">
+                <strong>Descripción:</strong>
+                <p>${solicitud.descripcion || 'Sin descripción'}</p>
+            </div>
+            ${imagenHTML}
+        `;
+
+    } catch (error) {
+        console.error('Error al cargar detalle:', error);
+        detalleContent.innerHTML = '<div class="alert alert-danger">Error al cargar el detalle</div>';
+    }
+}
+
+function getEstadoClase(estado) {
+    const estadoLower = estado.toLowerCase();
+    if (estadoLower.includes('pendiente')) return 'pendiente';
+    if (estadoLower.includes('proceso')) return 'en-proceso';
+    if (estadoLower.includes('atend')) return 'completado';
+    return 'pendiente';
+}
+
+// ======================
+// Ordenar
+// ======================
+function ordenarPorReciente() {
+    ordenActual = ordenActual === 'reciente' ? 'antiguo' : 'reciente';
+    
+    const btn = document.getElementById('ordenarBtn');
+    btn.textContent = ordenActual === 'reciente' ? 'Reciente' : 'Antiguo';
+    
+    cargarSolicitudes(true);
 }
 
 // ======================
 // Eventos
 // ======================
-document.addEventListener("DOMContentLoaded", () => {
-  // Mostrar más
-  document
-    .getElementById("mostrarMasBtn")
-    .addEventListener("click", function () {
-      if (mostrarCantidad >= solicitudesSimuladas.length) return;
-      mostrarCantidad += 4;
-      renderLista();
-      const listTable = document.querySelector(".list-table");
-      listTable.style.boxShadow = "0 10px 30px rgba(3,54,83,0.06)";
-      setTimeout(() => (listTable.style.boxShadow = "none"), 900);
-    });
+document.addEventListener('DOMContentLoaded', () => {
+    cargarEstadisticas();
+    cargarSolicitudes();
 
-  // Ordenar
-  document.getElementById("ordenarBtn").style.cursor = "pointer";
-  document
-    .getElementById("ordenarBtn")
-    .addEventListener("click", ordenarPorReciente);
+    const mostrarMasBtn = document.getElementById('mostrarMasBtn');
+    if (mostrarMasBtn) {
+        mostrarMasBtn.addEventListener('click', function() {
+            if (!hayMasSolicitudes) return;
+            cargarSolicitudes(false);
+        });
+    }
 
-  // Imprimir
-  document.getElementById("btnPrint").addEventListener("click", function () {
-    window.print();
-  });
+    const ordenarBtn = document.getElementById('ordenarBtn');
+    if (ordenarBtn) {
+        ordenarBtn.style.cursor = 'pointer';
+        ordenarBtn.addEventListener('click', ordenarPorReciente);
+    }
 
-  // Compartir
-  document
-    .getElementById("btnShare")
-    .addEventListener("click", async function () {
-      const shareData = {
-        title: "Lista de solicitudes - SIGMAT",
-        text: "Revisa la lista de solicitudes.",
-        url: window.location.href,
-      };
+    const btnPrint = document.getElementById('btnPrint');
+    if (btnPrint) {
+        btnPrint.addEventListener('click', function() {
+            window.print();
+        });
+    }
 
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-        } catch (err) {
-          console.warn("Compartir cancelado", err);
-        }
-      } else {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          alert("Enlace copiado al portapapeles");
-        } catch (e) {
-          prompt("Copia este enlace:", window.location.href);
-        }
-      }
-    });
+    const btnShare = document.getElementById('btnShare');
+    if (btnShare) {
+        btnShare.addEventListener('click', async function() {
+            const shareData = {
+                title: 'Lista de solicitudes - SIGMAT',
+                text: 'Revisa la lista de solicitudes.',
+                url: window.location.href
+            };
 
-  // Render inicial
-  renderLista();
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.warn('Compartir cancelado', err);
+                }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Enlace copiado',
+                        text: 'El enlace ha sido copiado al portapapeles',
+                        confirmButtonColor: '#82b48e',
+                        timer: 2000
+                    });
+                } catch (e) {
+                    prompt('Copia este enlace:', window.location.href);
+                }
+            }
+        });
+    }
+
+    const btnHamburger = document.getElementById('btn-hamburger');
+    const sidebar = document.getElementById('sidebar');
+    if (btnHamburger && sidebar) {
+        btnHamburger.addEventListener('click', () => sidebar.classList.toggle('show'));
+    }
 });
-
-// ======================
-// Función ver detalle
-// ======================
-function verDetalle(folio) {
-  const modal = new bootstrap.Modal(document.getElementById("detalleModal"));
-  document.getElementById(
-    "detalleContent"
-  ).textContent = `Detalle de la solicitud ${folio}. Aquí puedes mostrar información traída desde tu BD en Laravel.`;
-  modal.show();
-}
-
-// ======================
-// Ordenar por más reciente / antiguo
-// ======================
-let ordenReciente = true;
-
-function ordenarPorReciente() {
-  console.log("🔄 Ordenar clicado");
-
-  const parseFecha = (f, sub) => {
-    let ahora = new Date();
-
-    if (f === "Hoy") {
-      if (sub.includes("Hace")) {
-        if (sub.includes("m")) {
-          let min = parseInt(sub.replace("Hace", "").replace("m", ""));
-          return new Date(ahora.getTime() - min * 60000);
-        }
-        if (sub.includes("h")) {
-          let hrs = parseInt(sub.replace("Hace", "").replace("h", ""));
-          return new Date(ahora.getTime() - hrs * 3600000);
-        }
-      }
-      return ahora;
-    }
-
-    if (f === "Ayer") {
-      let d = new Date();
-      d.setDate(d.getDate() - 1);
-      return new Date(`${d.toISOString().split("T")[0]} ${sub}`);
-    }
-
-    return new Date(`${f} ${sub}`);
-  };
-
-  solicitudesSimuladas.sort((a, b) => {
-    const fechaA = parseFecha(a.fecha, a.sub);
-    const fechaB = parseFecha(b.fecha, b.sub);
-    return ordenReciente ? fechaB - fechaA : fechaA - fechaB;
-  });
-
-  ordenReciente = !ordenReciente;
-  renderLista();
-
-  // actualizar texto y flechita
-  const btn = document.getElementById("ordenarBtn");
-  btn.textContent = ordenReciente ? "Reciente" : "Antiguo";
-  btn.classList.toggle("asc", !ordenReciente);
-}
-
-// asignar evento
-document.getElementById("ordenarBtn").style.cursor = "pointer";
-document
-  .getElementById("ordenarBtn")
-  .addEventListener("click", ordenarPorReciente);
-
-// ======================
-// Inicializar render
-// ======================
-renderLista();
-
